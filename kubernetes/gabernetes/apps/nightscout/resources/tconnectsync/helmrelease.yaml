@@ -26,8 +26,8 @@ spec:
         containers:
           tconnectsync:
             image:
-              repository: ghcr.io/jwoglom/tconnectsync/tconnectsync
-              tag: v3.0.3@sha256:5d18cbfb171878f7ffb49911da9cbb6dabc2bdeb5063d43cfe88949bef013b96
+              repository: ghcr.io/jwoglom/tconnectsync
+              tag: v3.0.4@sha256:a898252b7707d67c6e3caa205e61570f6691b9f70f29322229a97c0b8298ea1a
               pullPolicy: IfNotPresent
             args: ["--auto-update"]
             envFrom:
