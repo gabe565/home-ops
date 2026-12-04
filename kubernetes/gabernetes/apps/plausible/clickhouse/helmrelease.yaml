@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: clickhouse/clickhouse-server
-              tag: 26.11.4.11-alpine@sha256:04cac6f6f27f6e45c36f1733bee0d1e415a8fa11705a5d4ddfc5f75e17f73d87
+              tag: 26.11.10.7-alpine@sha256:4867a03654c79b5f9c38a439b0cbbd0accb4bd9b74c105876004a0ce46f18ba8
               pullPolicy: IfNotPresent
             env:
               CLICKHOUSE_SKIP_USER_SETUP: "1"
