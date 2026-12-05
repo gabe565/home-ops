@@ -25,7 +25,7 @@ spec:
           copy:
             image: &image
               repository: monica
-              tag: 4.1.2-fpm-alpine@sha256:b4b8e76fe2ea13dd7ed8e125180d12249fd68a70221653963bf78c2f096f7ef9
+              tag: 4.1.2-fpm-alpine@sha256:a6f9fd8a5f2f3c9ade39662cbe01b34a6fa1f7dd561ac0f20c0b19ce17c84571
               pullPolicy: IfNotPresent
             command:
               - cp
