@@ -5,7 +5,7 @@ metadata:
   namespace: tronbyt
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:c6fba114bd9901f65d4ccfc2e0c6fb252ab134b775d7cbad1393fa1775e3a497
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:3bc61863eb51b3387a158060569d2512f75fbec6cf306ae8806b6bb9aeb8478c
   enableSuperuserAccess: true
   bootstrap:
     initdb:
