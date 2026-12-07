@@ -5,7 +5,7 @@ metadata:
   namespace: open-webui
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:c6fba114bd9901f65d4ccfc2e0c6fb252ab134b775d7cbad1393fa1775e3a497
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:46ba69bb6b160e48bb5faaffa172d3025200e65737cf5c9196750206eaa4be1b
   enableSuperuserAccess: true
   bootstrap:
     initdb:
