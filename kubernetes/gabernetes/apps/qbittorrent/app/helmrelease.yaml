@@ -107,7 +107,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gabe565/vuetorrent
-              tag: 2.37.0-nonroot@sha256:c1b78cacd692f885ae5b502aab35e68c8374bc26ff679e2f8fbb8dbb36160d6f
+              tag: 2.38.0-nonroot@sha256:a3eb4808cf060f30cdcc17fb14db6f8d9e6bb92bd8eb223c1062203bb69d7bd6
               pullPolicy: IfNotPresent
             securityContext:
               readOnlyRootFilesystem: true
