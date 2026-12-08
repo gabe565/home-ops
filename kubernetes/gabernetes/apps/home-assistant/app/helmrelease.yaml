@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/home-assistant
-              tag: 2026.11.3@sha256:96c244d8aa3586026bb8d4fdc0dcf9b34f348874a1ea5060942356cf181177bc
+              tag: 2026.12.1@sha256:36c8e684994cbb657d9c263336a3b67c994fe7b995e2084aba00e75f3c1be00c
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
