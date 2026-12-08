@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: home-operations/flate/action@631b76b69c4e58c6f4d1cb01e23616fa61aebafa # v0.6.5
+      - uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
         with:
           base: ${{ github.event.pull_request.base.sha }}
           cache: true
