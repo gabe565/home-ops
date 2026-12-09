@@ -41,8 +41,16 @@ spec:
               MINIO_SCANNER_SPEED: slowest
               MINIO_IDENTITY_OPENID_DISPLAY_NAME: Login with Pocket ID
               MINIO_IDENTITY_OPENID_CONFIG_URL: https://${oidc_host}/.well-known/openid-configuration
-              MINIO_IDENTITY_OPENID_CLIENT_ID: ${oidc_client_id}
-              MINIO_IDENTITY_OPENID_CLIENT_SECRET: ${oidc_client_secret}
+              MINIO_IDENTITY_OPENID_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: oidc
+                    key: client-id
+              MINIO_IDENTITY_OPENID_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: oidc
+                    key: client-secret
               MINIO_IDENTITY_OPENID_SCOPES: openid,profile,email
               MINIO_PROMETHEUS_JOB_ID: minio
               MINIO_PROMETHEUS_URL: http://kube-prometheus-stack-prometheus.prometheus:9090
@@ -136,12 +144,6 @@ spec:
           - backendRefs:
               - identifier: minio
                 port: 9001
-            filters:
-              - type: ResponseHeaderModifier
-                responseHeaderModifier:
-                  set:
-                    - name: X-Robots-Tag
-                      value: none
 
     rawResources:
       access-denied:
@@ -176,11 +178,32 @@ spec:
               - group: gateway.networking.k8s.io
                 kind: HTTPRoute
                 name: "{{ .Release.Name }}-s3"
+            authorization:
+              defaultAction: Allow
+      auth:
+        suffix: auth
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: SecurityPolicy
+          spec:
+            mergeType: StrategicMerge
+            targetRefs:
               - group: gateway.networking.k8s.io
                 kind: HTTPRoute
                 name: "{{ .Release.Name }}-admin"
-            authorization:
-              defaultAction: Allow
+            oidc:
+              cookieConfig:
+                sameSite: Lax
+              provider:
+                issuer: https://${oidc_host}
+                authorizationEndpoint: https://${oidc_host}/authorize
+                tokenEndpoint: https://${oidc_host}/api/oidc/token
+                endSessionEndpoint: https://${oidc_host}/api/oidc/end-session
+              clientIDRef:
+                name: oidc
+              clientSecret:
+                name: oidc
+              scopes: [openid, offline_access, email, profile]
 
     serviceMonitor:
       main:
