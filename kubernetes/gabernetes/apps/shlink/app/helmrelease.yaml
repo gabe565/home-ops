@@ -24,7 +24,7 @@ spec:
         initContainers:
           geoip:
             image: &image
-              repository: ghcr.io/shlinkio/shlink
+              repository: ghcr.io/getshlink/shlink
               tag: 5.1.9-roadrunner@sha256:f53196709d040340e2795510856e5b4b5a254e9da16848b44f80c85529508eab
               pullPolicy: IfNotPresent
             command:
@@ -78,7 +78,7 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/shlinkio/shlink-web-client
+              repository: ghcr.io/getshlink/shlink-web-client
               tag: 4.9.1@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935
               pullPolicy: IfNotPresent
             securityContext:
