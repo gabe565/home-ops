@@ -50,8 +50,6 @@ data:
                   failureThreshold: 30
                   periodSeconds: 5
         pod:
-          nodeSelector:
-            feature.node.kubernetes.io/cpu-cpuid.AVX: "true"
           labels:
             policy.gabe565.com/ingress-namespace: "true"
           securityContext:

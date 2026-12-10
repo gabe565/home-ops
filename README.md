@@ -351,12 +351,6 @@ This Git repository contains the following directories under [Kubernetes](./kube
     <td><a href="kubernetes/gabernetes/apps/nocturne/resources/postgres/cluster.yaml">postgresql</a>, <a href="kubernetes/gabernetes/apps/nocturne/resources/restic/helmrelease.yaml">restic</a></td>
   </tr>
   <tr>
-    <td>node-feature-discovery</td>
-    <td><code>HelmRelease</code></td>
-    <td><a href="kubernetes/gabernetes/apps/node-feature-discovery/app/helmrelease.yaml">node-feature-discovery</a></td>
-    <td></td>
-  </tr>
-  <tr>
     <td>nvidia-device-plugin</td>
     <td><code>HelmRelease</code></td>
     <td><a href="kubernetes/gabernetes/apps/nvidia-device-plugin/app/helmrelease.yaml">nvidia-device-plugin</a></td>
