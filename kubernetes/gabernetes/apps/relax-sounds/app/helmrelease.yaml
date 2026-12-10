@@ -25,7 +25,7 @@ spec:
           main:
             image:
               repository: ghcr.io/gabe565/relax-sounds
-              tag: 2.0.0@sha256:d9330eda7d8ee7bedbd86c99fcc351e5c552bc5befe7506e96b7a2b1dd7cb1be
+              tag: 2.1.0@sha256:7a867eb6f4bdf80c39e20197b769195ad51469da216cdc026c3871b7697c8bd0
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
