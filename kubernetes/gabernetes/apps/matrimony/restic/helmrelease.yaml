@@ -70,10 +70,9 @@ spec:
                 restic cache --cleanup
             resources:
               requests:
-                cpu: 100m
-                memory: 256Mi
+                cpu: 10m
+                memory: 32Mi
               limits:
-                cpu: 1000m
                 memory: 1Gi
       init:
         type: job

@@ -27,6 +27,10 @@ spec:
               repository: clickhouse/clickhouse-server
               tag: 26.11.14.9-alpine@sha256:753052e9a8b6cc862bdac351b1a76bc0471fa0241a16c98146c69fdb23eb0102
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
             env:
               CLICKHOUSE_SKIP_USER_SETUP: "1"
             securityContext:

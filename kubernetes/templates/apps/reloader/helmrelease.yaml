@@ -24,3 +24,7 @@ spec:
       deployment:
         labels:
           policy.gabe565.com/egress-kubeapi: "true"
+        resources:
+          requests:
+            cpu: 10m
+            memory: 192Mi

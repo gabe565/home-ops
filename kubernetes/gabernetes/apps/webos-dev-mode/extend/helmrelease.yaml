@@ -40,6 +40,10 @@ spec:
               - extend
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           labels:
             policy.gabe565.com/egress-healthchecks: "true"

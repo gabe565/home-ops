@@ -28,8 +28,8 @@ spec:
     size: 8Gi
   resources:
     requests:
-      memory: 200Mi
-      cpu: 10m
+      memory: 320Mi
+      cpu: 15m
   smartShutdownTimeout: 1
   stopDelay: 300
   primaryLease:

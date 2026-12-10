@@ -27,6 +27,11 @@ spec:
           policy.gabe565.com/egress-kubeapi: "true"
           policy.gabe565.com/ingress-nodes: "true"
           policy.gabe565.com/ingress-prometheus: "true"
+      envoyGateway:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 320Mi
     certgen:
       job:
         pod:

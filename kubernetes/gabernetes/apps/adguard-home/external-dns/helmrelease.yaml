@@ -40,6 +40,10 @@ spec:
             value: 0.0.0.0
         securityContext:
           readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
     interval: 1h
     triggerLoopOnEvent: true
     sources: [service, gateway-httproute]
@@ -54,3 +58,7 @@ spec:
       policy.gabe565.com/egress-adguard-api: "true"
       policy.gabe565.com/egress-kubeapi: "true"
       policy.gabe565.com/egress-world: "true"
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi

@@ -54,6 +54,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 512Mi
         pod:
           terminationGracePeriodSeconds: 1
           labels:
@@ -80,6 +84,8 @@ spec:
             resources:
               requests:
                 gpu.intel.com/i915: 1
+                cpu: 10m
+                memory: 1280Mi
               limits:
                 gpu.intel.com/i915: 1
             securityContext: *securityContext
@@ -97,6 +103,10 @@ spec:
               tag: v3.4.2
               pullPolicy: IfNotPresent
             securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
         pod:
           labels:
             policy.gabe565.com/egress-world: "true"

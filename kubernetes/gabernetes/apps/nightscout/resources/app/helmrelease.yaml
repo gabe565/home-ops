@@ -81,6 +81,10 @@ spec:
                 spec:
                   failureThreshold: 60
                   periodSeconds: 5
+            resources:
+              requests:
+                cpu: 25m
+                memory: 192Mi
         pod:
           labels:
             policy.gabe565.com/egress-namespace: "true"

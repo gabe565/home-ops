@@ -55,6 +55,10 @@ spec:
         containers:
           api:
             image: *image
+            resources:
+              requests:
+                cpu: 10m
+                memory: 112Mi
             workingDir: /app/server
             command: [node, dist/src/main]
             envFrom:
@@ -86,6 +90,10 @@ spec:
             securityContext: *securityContext
           web:
             image: *image
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
             workingDir: /app/web
             command: [node, server.js]
             env:

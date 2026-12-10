@@ -35,6 +35,10 @@ spec:
         containers:
           monica:
             image: *image
+            resources:
+              requests:
+                cpu: 10m
+                memory: 80Mi
             env:
               TZ: America/Chicago
               APP_ENV: production
@@ -92,6 +96,10 @@ spec:
             image:
               repository: ghcr.io/nginx/nginx-unprivileged
               tag: stable-alpine
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
             securityContext:
               readOnlyRootFilesystem: true
               allowPrivilegeEscalation: false

@@ -30,6 +30,10 @@ spec:
         policy.gabe565.com/egress-nodes: "true"
         policy.gabe565.com/egress-world-with-lan: "true"
 
+      resources:
+        requests:
+          cpu: 10m
+          memory: 48Mi
     apiServerProxyConfig:
       mode: "true"
 

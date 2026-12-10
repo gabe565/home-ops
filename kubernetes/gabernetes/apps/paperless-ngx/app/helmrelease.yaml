@@ -63,6 +63,10 @@ spec:
                 enabled: true
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 704Mi
         pod:
           labels:
             policy.gabe565.com/egress-namespace: "true"

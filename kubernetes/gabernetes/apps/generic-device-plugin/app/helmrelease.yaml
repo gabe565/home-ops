@@ -42,6 +42,11 @@ spec:
       policy.gabe565.com/egress-kubeapi: "true"
       policy.gabe565.com/ingress-prometheus: "true"
 
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+
     serviceMonitor:
       main:
         enabled: true

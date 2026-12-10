@@ -31,10 +31,18 @@ spec:
     webhook:
       podLabels:
         policy.gabe565.com/egress-kubeapi: "true"
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
     cainjector:
       podLabels:
         policy.gabe565.com/egress-kubeapi: "true"
 
+      resources:
+        requests:
+          cpu: 10m
+          memory: 80Mi
     global:
       priorityClassName: system-cluster-critical
 
@@ -42,3 +50,7 @@ spec:
       nameservers:
         - 1.1.1.1
         - 1.0.0.1
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi

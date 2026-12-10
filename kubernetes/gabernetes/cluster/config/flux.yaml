@@ -62,3 +62,68 @@ spec:
         - op: add
           path: /spec/template/metadata/labels/policy.gabe565.com~1ingress-envoy-public
           value: "true"
+    - target:
+        kind: Deployment
+        name: helm-controller
+      # language=yaml
+      patch: |
+        - op: replace
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 15m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+    - target:
+        kind: Deployment
+        name: kustomize-controller
+      # language=yaml
+      patch: |
+        - op: replace
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 35m
+              memory: 192Mi
+            limits:
+              memory: 1Gi
+    - target:
+        kind: Deployment
+        name: notification-controller
+      # language=yaml
+      patch: |
+        - op: replace
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+            limits:
+              memory: 1Gi
+    - target:
+        kind: Deployment
+        name: source-controller
+      # language=yaml
+      patch: |
+        - op: replace
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 10m
+              memory: 80Mi
+            limits:
+              memory: 1Gi
+    - target:
+        kind: Deployment
+        name: source-watcher
+      # language=yaml
+      patch: |
+        - op: replace
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 1Gi

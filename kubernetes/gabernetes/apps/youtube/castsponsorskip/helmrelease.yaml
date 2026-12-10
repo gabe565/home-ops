@@ -37,6 +37,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: { drop: [ALL] }
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           hostNetwork: true
           dnsPolicy: ClusterFirstWithHostNet

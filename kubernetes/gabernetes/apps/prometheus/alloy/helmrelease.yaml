@@ -40,8 +40,8 @@ spec:
             mountPath: /var/lib/alloy
       resources:
         requests:
-          cpu: 25m
-          memory: 128Mi
+          cpu: 65m
+          memory: 192Mi
         limits:
           memory: 512Mi
 
@@ -63,3 +63,8 @@ spec:
 
     serviceMonitor:
       enabled: true
+    configReloader:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi

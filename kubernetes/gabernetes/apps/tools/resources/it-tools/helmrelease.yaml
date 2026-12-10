@@ -27,6 +27,10 @@ spec:
               repository: ghcr.io/nginx/nginx-unprivileged
               tag: stable-alpine
               pullPolicy: Always
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
             probes:
               startup:
                 enabled: true

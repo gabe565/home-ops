@@ -32,3 +32,12 @@ spec:
         policy.gabe565.com/egress-namespace: "true"
         policy.gabe565.com/ingress-namespace: "true"
         policy.gabe565.com/ingress-nodes: "true"
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+    speaker:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 48Mi

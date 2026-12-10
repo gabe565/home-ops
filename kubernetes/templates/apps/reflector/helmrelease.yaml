@@ -28,6 +28,10 @@ spec:
     securityContext:
       readOnlyRootFilesystem: true
 
+    resources:
+      requests:
+        cpu: 10m
+        memory: 448Mi
   postRenderers:
     - kustomize:
         patches:

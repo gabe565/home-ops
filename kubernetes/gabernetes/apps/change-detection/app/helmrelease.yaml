@@ -28,6 +28,10 @@ spec:
               repository: ghcr.io/dgtlmoon/changedetection.io
               tag: 0.71.1@sha256:abac7e59b7dd891e25b4f9aba264335fc382c4bfd0fea57c33b0aca336784351
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 10m
+                memory: 112Mi
             env:
               TZ: America/Chicago
               BASE_URL: https://${app_url}

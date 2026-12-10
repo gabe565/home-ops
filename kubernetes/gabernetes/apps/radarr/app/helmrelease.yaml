@@ -43,6 +43,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 576Mi
         pod:
           labels:
             policy.gabe565.com/egress-plex: "true"

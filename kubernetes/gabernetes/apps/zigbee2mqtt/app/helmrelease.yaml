@@ -34,6 +34,8 @@ spec:
             resources:
               requests:
                 squat.ai/zigbee: 1
+                cpu: 10m
+                memory: 112Mi
               limits:
                 squat.ai/zigbee: 1
             probes:

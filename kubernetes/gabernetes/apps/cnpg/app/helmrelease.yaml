@@ -23,3 +23,7 @@ spec:
   values:
     podLabels:
       policy.gabe565.com/egress-kubeapi: "true"
+    resources:
+      requests:
+        cpu: 10m
+        memory: 80Mi

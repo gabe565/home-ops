@@ -20,3 +20,7 @@ spec:
     podLabels:
       policy.gabe565.com/egress-nodes: "true"
       policy.gabe565.com/ingress-nodes: "true"
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi

@@ -61,9 +61,8 @@ spec:
             resources:
               requests:
                 cpu: 250m
-                memory: 500Mi
+                memory: 1Gi
               limits:
-                cpu: '2'
                 memory: 4Gi
             probes:
               liveness: &probe

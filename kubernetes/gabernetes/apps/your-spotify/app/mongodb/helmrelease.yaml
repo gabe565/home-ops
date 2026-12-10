@@ -32,6 +32,10 @@ spec:
               MONGO_INITDB_DATABASE: your-spotify
               MONGODB_EXTRA_USERNAMES: your-spotify
 
+            resources:
+              requests:
+                cpu: 40m
+                memory: 384Mi
     persistence:
       data:
         storageClass: longhorn-ssd

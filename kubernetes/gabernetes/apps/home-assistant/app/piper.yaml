@@ -30,9 +30,8 @@ spec:
               - --voice=en_GB-alba-medium
             resources:
               requests:
-                cpu: 0m
-              limits:
-                cpu: 1000m
+                cpu: 10m
+                memory: 320Mi
             probes:
               startup:
                 enabled: true

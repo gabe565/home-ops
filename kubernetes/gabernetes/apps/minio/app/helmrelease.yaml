@@ -27,6 +27,10 @@ spec:
               repository: docker.io/pgsty/silo
               tag: RELEASE.2026-12-07T07-00-00Z@sha256:03a0c8c46c8d171499b7a7765aaea4e868b1efa6c2706b792f863ceffcf3a293
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 10m
+                memory: 320Mi
             env:
               MINIO_ROOT_USER_FILE: /root-creds/username
               MINIO_ROOT_PASSWORD_FILE: /root-creds/password

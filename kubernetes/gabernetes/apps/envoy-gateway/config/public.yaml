@@ -26,6 +26,10 @@ spec:
                 value: "1"
               - name: GEOIPUPDATE_LICENSE_KEY
                 value: stub
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
             securityContext:
               readOnlyRootFilesystem: true
             startupProbe:
@@ -51,6 +55,10 @@ spec:
               emptyDir:
                 medium: Memory
         container:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
           volumeMounts:
             - name: geoip
               mountPath: /usr/share/GeoIP

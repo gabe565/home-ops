@@ -38,6 +38,10 @@ spec:
                   name: envs
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           labels:
             policy.gabe565.com/egress-world: "true"

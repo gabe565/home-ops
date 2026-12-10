@@ -47,6 +47,10 @@ spec:
               runAsUser: 65534
               runAsGroup: 65534
               allowPrivilegeEscalation: false
+            resources:
+              requests:
+                cpu: 80m
+                memory: 384Mi
         pod:
           priorityClassName: system-cluster-critical
           labels:
@@ -101,6 +105,10 @@ spec:
               readOnlyRootFilesystem: true
               allowPrivilegeEscalation: false
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 48Mi
         pod:
           labels:
             policy.gabe565.com/egress-namespace: "true"

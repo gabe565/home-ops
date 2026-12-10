@@ -25,3 +25,7 @@ spec:
       policy.gabe565.com/egress-kubeapi: "true"
     leaderElection:
       enabled: false
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi

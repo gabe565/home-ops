@@ -52,6 +52,12 @@ spec:
         - op: add
           path: /spec/template/metadata/labels/policy.gabe565.com~1ingress-prometheus
           value: "true"
+        - op: add
+          path: /spec/template/spec/containers/0/resources
+          value:
+            requests:
+              cpu: 10m
+              memory: 32Mi
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization

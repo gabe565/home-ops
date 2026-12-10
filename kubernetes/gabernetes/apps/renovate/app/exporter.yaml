@@ -23,6 +23,11 @@ spec:
       policy.gabe565.com/egress-namespace: "true"
       policy.gabe565.com/ingress-prometheus: "true"
 
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+
     configuration:
       # language=yaml
       config: |

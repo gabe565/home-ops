@@ -31,3 +31,7 @@ spec:
       enabled: true
       storageClass: longhorn-ssd
       size: 8Gi
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi

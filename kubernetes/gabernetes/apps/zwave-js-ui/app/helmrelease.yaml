@@ -33,6 +33,8 @@ spec:
             resources:
               requests:
                 squat.ai/zwave: 1
+                cpu: 10m
+                memory: 192Mi
               limits:
                 squat.ai/zwave: 1
             probes:

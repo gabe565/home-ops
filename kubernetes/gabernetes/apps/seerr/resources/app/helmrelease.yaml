@@ -45,6 +45,10 @@ spec:
               runAsGroup: 1000
               allowPrivilegeEscalation: false
               capabilities: { drop: [ALL] }
+            resources:
+              requests:
+                cpu: 10m
+                memory: 320Mi
         pod:
           labels:
             policy.gabe565.com/egress-plex: "true"

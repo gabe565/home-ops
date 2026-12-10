@@ -59,3 +59,7 @@ spec:
           secretKeyRef:
             name: substitutions
             key: txt_encrypt_aes_key
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi

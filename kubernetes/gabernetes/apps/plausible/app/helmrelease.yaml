@@ -45,6 +45,10 @@ spec:
                 command: [ls, /usr/share/GeoIP/GeoLite2-City.mmdb]
                 spec:
                   periodSeconds: 5
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         containers:
           app:
             image:
@@ -83,6 +87,10 @@ spec:
                 enabled: true
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 55m
+                memory: 704Mi
         pod:
           terminationGracePeriodSeconds: 1
           labels:

@@ -32,6 +32,10 @@ spec:
               MARIADB_DATABASE: uptime-kuma
               MARIADB_USER: uptime-kuma
 
+            resources:
+              requests:
+                cpu: 25m
+                memory: 192Mi
     persistence:
       data:
         storageClass: longhorn-ssd

@@ -30,6 +30,10 @@ spec:
               JWT_SECRET: ${jwt_secret}
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           labels:
             policy.gabe565.com/ingress-envoy-public: "true"

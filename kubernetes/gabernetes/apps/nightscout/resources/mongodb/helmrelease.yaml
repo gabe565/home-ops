@@ -36,6 +36,10 @@ spec:
               MONGO_INITDB_DATABASE: nightscout
               MONGODB_EXTRA_USERNAMES: nightscout
 
+            resources:
+              requests:
+                cpu: 40m
+                memory: 704Mi
     persistence:
       data:
         storageClass: longhorn-ssd

@@ -48,6 +48,16 @@ spec:
           policy.gabe565.com/egress-nodes: "true"
           policy.gabe565.com/egress-namespace: "true"
           policy.gabe565.com/ingress-envoy-public: "true"
+        backend:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+        frontend:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
 
       relay:
         enabled: true
@@ -55,9 +65,17 @@ spec:
           policy.gabe565.com/egress-nodes: "true"
           policy.gabe565.com/egress-namespace: "true"
           policy.gabe565.com/ingress-namespace: "true"
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
 
     operator:
       replicas: 1
+      resources:
+        requests:
+          cpu: 10m
+          memory: 256Mi
 
     ipam:
       mode: cluster-pool
@@ -78,3 +96,14 @@ spec:
       hostNamespaceOnly: true
 
     devices: eno1
+
+    resources:
+      requests:
+        cpu: 200m
+        memory: 320Mi
+
+    envoy:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi

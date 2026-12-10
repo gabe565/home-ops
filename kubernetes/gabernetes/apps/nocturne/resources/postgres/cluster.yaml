@@ -48,8 +48,8 @@ spec:
     size: 8Gi
   resources:
     requests:
-      memory: 50Mi
-      cpu: 20m
+      memory: 320Mi
+      cpu: 35m
   smartShutdownTimeout: 1
   stopDelay: 300
   postgresql:

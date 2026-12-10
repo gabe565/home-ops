@@ -52,6 +52,8 @@ spec:
             resources:
               requests:
                 squat.ai/tun: 1
+                cpu: 10m
+                memory: 48Mi
               limits:
                 squat.ai/tun: 1
             securityContext:
@@ -94,6 +96,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 192Mi
         pod:
           labels:
             policy.gabe565.com/ingress-envoy-public: "true"
@@ -119,6 +125,10 @@ spec:
                 spec:
                   failureThreshold: 30
                   periodSeconds: 5
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           labels:
             policy.gabe565.com/ingress-envoy-public: "true"

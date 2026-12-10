@@ -28,5 +28,14 @@ spec:
       logLevel: Warn
     longhornManager:
       priorityClass: system-cluster-critical
+      resources:
+        requests:
+          cpu: 65m
+          memory: 192Mi
     longhornDriver:
       priorityClass: system-cluster-critical
+    longhornGlobalManager:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi

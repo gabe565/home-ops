@@ -48,8 +48,6 @@ spec:
               requests:
                 cpu: 10m
                 memory: 32Mi
-              limits:
-                cpu: "1"
             probes:
               liveness: &probe
                 enabled: true

@@ -79,6 +79,10 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 15m
+                memory: 320Mi
         pod:
           labels:
             policy.gabe565.com/egress-envoy-public: "true"

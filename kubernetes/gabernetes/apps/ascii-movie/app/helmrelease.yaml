@@ -30,10 +30,9 @@ spec:
 
     resources:
       requests:
-        cpu: 30m
-        memory: 100Mi
+        cpu: 20m
+        memory: 64Mi
       limits:
-        cpu: 1
         memory: 1Gi
 
     service:

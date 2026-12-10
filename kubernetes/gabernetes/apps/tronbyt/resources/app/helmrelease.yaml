@@ -30,6 +30,10 @@ spec:
             command:
               - sleep
               - infinity
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
           app:
             image:
               repository: ghcr.io/tronbyt/server
@@ -72,6 +76,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 35m
+                memory: 128Mi
         pod:
           terminationGracePeriodSeconds: 1
           labels:

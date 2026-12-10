@@ -29,6 +29,10 @@ spec:
               repository: ghcr.io/louislam/uptime-kuma
               tag: 2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 15m
+                memory: 192Mi
             command: [node, server/server.js]
             env:
               UPTIME_KUMA_DB_TYPE: mariadb

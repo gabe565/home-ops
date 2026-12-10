@@ -86,6 +86,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 85m
+                memory: 1280Mi
         pod:
           securityContext:
             runAsUser: 1654
@@ -135,6 +139,10 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
         pod:
           securityContext:
             runAsUser: 1000

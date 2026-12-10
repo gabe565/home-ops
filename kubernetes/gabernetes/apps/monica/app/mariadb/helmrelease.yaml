@@ -32,6 +32,10 @@ spec:
               MARIADB_DATABASE: monica
               MARIADB_USER: monica
 
+            resources:
+              requests:
+                cpu: 25m
+                memory: 128Mi
     persistence:
       data:
         storageClass: longhorn-ssd

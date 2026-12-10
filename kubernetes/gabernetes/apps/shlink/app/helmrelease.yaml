@@ -66,6 +66,10 @@ spec:
               SKIP_INITIAL_GEOLITE_DOWNLOAD: "true"
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 320Mi
         pod:
           labels:
             policy.gabe565.com/egress-geoip: "true"
@@ -83,6 +87,10 @@ spec:
               pullPolicy: IfNotPresent
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod:
           labels:
             policy.gabe565.com/ingress-envoy-public: "true"

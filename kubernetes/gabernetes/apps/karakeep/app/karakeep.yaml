@@ -28,6 +28,10 @@ spec:
               repository: ghcr.io/karakeep-app/karakeep
               tag: 0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 15m
+                memory: 576Mi
             envFrom:
               - secretRef:
                   name: karakeep

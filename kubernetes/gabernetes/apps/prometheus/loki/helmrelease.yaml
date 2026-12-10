@@ -78,8 +78,8 @@ spec:
         size: 50Gi
       resources:
         requests:
-          cpu: 100m
-          memory: 512Mi
+          cpu: 15m
+          memory: 256Mi
         limits:
           memory: 2Gi
 
@@ -112,3 +112,8 @@ spec:
             enabled: false
       serviceMonitor:
         enabled: true
+    sidecar:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 96Mi

@@ -54,6 +54,10 @@ spec:
                   name: vikunja-env
             securityContext:
               readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 48Mi
         pod:
           labels:
             policy.gabe565.com/egress-envoy-public: "true"

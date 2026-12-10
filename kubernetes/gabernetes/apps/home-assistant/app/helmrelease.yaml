@@ -46,6 +46,10 @@ spec:
               readOnlyRootFilesystem: true
               allowPrivilegeEscalation: false
               capabilities: { drop: [ALL] }
+            resources:
+              requests:
+                cpu: 20m
+                memory: 896Mi
         pod:
           annotations:
             k8s.v1.cni.cncf.io/networks: ipvlan

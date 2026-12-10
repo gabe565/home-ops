@@ -81,6 +81,15 @@ spec:
         enabled: true
         accessModes: [ReadWriteOnce]
         size: 10Gi
+      resources:
+        requests:
+          cpu: 25m
+          memory: 384Mi
+      sidecar:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 96Mi
     defaultRules:
       rules:
         kubeApiserverAvailability: false
@@ -122,6 +131,10 @@ spec:
               resources:
                 requests:
                   storage: 10Gi
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
       config:
         route:
           receiver: telegram
@@ -150,7 +163,8 @@ spec:
         evaluationInterval: 1m
         resources:
           requests:
-            memory: 2Gi
+            cpu: 95m
+            memory: 1536Mi
           limits:
             memory: 5Gi
         containers:
@@ -181,6 +195,10 @@ spec:
               <<: *probe
               failureThreshold: 60
               periodSeconds: 5
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         storageSpec:
           volumeClaimTemplate:
             spec:
@@ -204,9 +222,22 @@ spec:
         policy.gabe565.com/egress-kubeapi: "true"
         policy.gabe565.com/egress-namespace: "true"
         policy.gabe565.com/ingress-namespace: "true"
+      resources:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+      prometheusConfigReloader:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
     kube-state-metrics:
       customLabels:
         policy.gabe565.com/egress-kubeapi: "true"
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
     kubeApiServer:
       serviceMonitor:
         metricRelabelings:
@@ -221,3 +252,8 @@ spec:
           - action: drop
             sourceLabels: [__name__]
             regex: (apiserver|etcd)_.*
+    prometheus-node-exporter:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi

@@ -48,6 +48,10 @@ spec:
                 enabled: true
               readiness:
                 enabled: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 48Mi
         pod:
           annotations:
             k8s.v1.cni.cncf.io/networks: ipvlan

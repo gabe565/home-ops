@@ -53,6 +53,10 @@ spec:
               readOnlyRootFilesystem: true
               allowPrivilegeEscalation: false
               capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 192Mi
         pod: &pod
           labels:
             policy.gabe565.com/egress-namespace: "true"
@@ -100,6 +104,10 @@ spec:
               pullPolicy: IfNotPresent
             probes: *probes
             securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
         pod: *pod
 
     service:

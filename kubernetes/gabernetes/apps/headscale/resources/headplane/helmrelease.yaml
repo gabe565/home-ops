@@ -38,6 +38,10 @@ spec:
                 spec:
                   failureThreshold: 30
                   periodSeconds: 5
+            resources:
+              requests:
+                cpu: 10m
+                memory: 192Mi
         pod:
           terminationGracePeriodSeconds: 1
           labels:
