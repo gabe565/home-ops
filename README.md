@@ -185,12 +185,6 @@ This Git repository contains the following directories under [Kubernetes](./kube
     <td><a href="kubernetes/gabernetes/apps/geoip/valkey/helmrelease.yaml">valkey</a></td>
   </tr>
   <tr>
-    <td>gitea</td>
-    <td><code>HelmRelease</code></td>
-    <td><a href="kubernetes/gabernetes/apps/gitea/app/helmrelease.yaml">gitea</a></td>
-    <td><a href="kubernetes/gabernetes/apps/gitea/postgresql.yaml">postgresql</a>, <a href="kubernetes/gabernetes/apps/gitea/restic/helmrelease.yaml">restic</a>, <a href="kubernetes/gabernetes/apps/gitea/valkey/helmrelease.yaml">valkey</a></td>
-  </tr>
-  <tr>
     <td>hammond</td>
     <td><code>HelmRelease</code></td>
     <td><a href="kubernetes/gabernetes/apps/hammond/app/helmrelease.yaml">hammond</a></td>
