@@ -25,7 +25,7 @@ spec:
           trmnl:
             image:
               repository: ghcr.io/gabe565/trmnl-nightscout
-              tag: v0.3.0@sha256:78a61118ff12288d3ddf71b2f5de143838a085118a8ade3d2f139f620efcaed0
+              tag: v0.4.0@sha256:1c0fa18fb89300fbf00e2c8196e5ef25ce0aa975dc564124dbcba43b76bc4c14
               pullPolicy: Always
             envFrom:
               - secretRef:
