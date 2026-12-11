@@ -7,7 +7,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      version: 94.6.0
+      version: 96.2.1
       reconcileStrategy: ChartVersion
       sourceRef:
         kind: HelmRepository
