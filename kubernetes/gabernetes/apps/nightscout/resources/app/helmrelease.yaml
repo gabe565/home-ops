@@ -117,28 +117,10 @@ spec:
           - name: oidc
             backendRefs: &backendRefs
               - identifier: nightscout
-          - name: with-token
-            matches:
-              - path:
-                  type: Exact
-                  value: /
-                queryParams:
-                  - type: RegularExpression
-                    name: token
-                    value: .+
-            backendRefs: *backendRefs
-          - name: viewer-token
-            matches:
-              - path:
-                  type: Exact
-                  value: /
             filters:
-              - type: RequestRedirect
-                requestRedirect:
-                  statusCode: 302
-                  path:
-                    type: ReplaceFullPath
-                    replaceFullPath: /?token=${viewer_token}
+              - type: RequestHeaderModifier
+                requestHeaderModifier:
+                  remove: [Authorization, X-Nightscout-Token]
           - name: service-worker
             matches:
               - path:
@@ -169,14 +151,6 @@ spec:
                 kind: HTTPRoute
                 name: "{{ .Release.Name }}-oidc"
                 sectionName: oidc
-              - group: gateway.networking.k8s.io
-                kind: HTTPRoute
-                name: "{{ .Release.Name }}-oidc"
-                sectionName: with-token
-              - group: gateway.networking.k8s.io
-                kind: HTTPRoute
-                name: "{{ .Release.Name }}-oidc"
-                sectionName: viewer-token
             oidc:
               cookieConfig:
                 sameSite: Lax
@@ -188,7 +162,38 @@ spec:
                 name: oidc
               clientSecret:
                 name: oidc
-              scopes: [openid, offline_access]
+              scopes: [openid, offline_access, nightscout:token]
+              forwardAccessToken: true
+            jwt:
+              providers:
+                - name: extract-token
+                  remoteJWKS:
+                    uri: https://${oidc_host}/.well-known/jwks.json
+                  claimToHeaders:
+                    - claim: nightscout_token
+                      header: X-Nightscout-Token
+      token-to-query:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: EnvoyExtensionPolicy
+          spec:
+            targetRefs:
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}-oidc"
+                sectionName: oidc
+            lua:
+              - type: Inline
+                # language=lua
+                inline: |
+                  function envoy_on_request(handle)
+                    local token = handle:headers():get("x-nightscout-token")
+                    if not token then return end
+                    local path = handle:headers():get(":path")
+                    path = path:gsub("([?&])token=[^&]*&?", "%1"):gsub("[?&]$", "")
+                    local sep = string.find(path, "?", 1, true) and "&" or "?"
+                    handle:headers():replace(":path", path .. sep .. "token=" .. token)
+                  end
       service-worker:
         manifest:
           apiVersion: gateway.envoyproxy.io/v1alpha1
