@@ -143,8 +143,15 @@ spec:
         hostnames:
           - ${admin_url}
         rules:
-          - backendRefs:
+          - name: private
+            backendRefs: &frontend
               - identifier: frontend
+          - name: servers-json
+            matches:
+              - path:
+                  type: Exact
+                  value: /servers.json
+            backendRefs: *frontend
           - name: service-worker
             matches:
               - path:
@@ -158,6 +165,63 @@ spec:
                   name: shlink-service-worker
 
     rawResources:
+      auth:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: SecurityPolicy
+          spec:
+            mergeType: StrategicMerge
+            targetRefs:
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}-frontend"
+                sectionName: private
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}-frontend"
+                sectionName: servers-json
+            oidc:
+              cookieConfig:
+                sameSite: Lax
+              provider:
+                issuer: https://${oidc_host}
+                authorizationEndpoint: https://${oidc_host}/authorize
+                tokenEndpoint: https://${oidc_host}/api/oidc/token
+              clientIDRef:
+                name: oidc
+              clientSecret:
+                name: oidc
+              scopes: [openid, offline_access, shlink:token]
+              forwardAccessToken: true
+            jwt:
+              providers:
+                - name: extract-token
+                  remoteJWKS:
+                    uri: https://${oidc_host}/.well-known/jwks.json
+                  claimToHeaders:
+                    - claim: shlink_token
+                      header: X-Shlink-Token
+      servers-json:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: EnvoyExtensionPolicy
+          spec:
+            targetRefs:
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}-frontend"
+                sectionName: servers-json
+            lua:
+              - type: Inline
+                # language=lua
+                inline: |
+                  function envoy_on_request(handle)
+                    local token = handle:headers():get("x-shlink-token") or ""
+                    handle:respond(
+                      {[":status"] = "200", ["content-type"] = "application/json"},
+                      '[{"name":"${app_url}", "url":"https://${app_url}", "apiKey":"' .. token .. '"}]'
+                    )
+                  end
       no-geoblock:
         suffix: no-geoblock
         manifest:
