@@ -76,6 +76,9 @@ spec:
         enabled: true
         storageClass: longhorn-ssd
         size: 50Gi
+        enableStatefulSetAutoDeletePVC: false
+        whenScaled: Retain
+        whenDeleted: Retain
       resources:
         requests:
           cpu: 15m
