@@ -189,8 +189,33 @@ spec:
               - path: {type: Exact, value: /pebble}
             backendRefs:
               - identifier: api
+          - name: telegram
+            matches:
+              - path: {type: Exact, value: /api/v4/webhooks/telegram}
+            backendRefs:
+              - identifier: web
           - name: web
             backendRefs:
               - identifier: web
             timeouts:
               request: 0s
+
+    rawResources:
+      telegram:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: SecurityPolicy
+          spec:
+            targetRefs:
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}"
+                sectionName: telegram
+            authorization:
+              defaultAction: Deny
+              rules:
+                - action: Allow
+                  principal:
+                    clientCIDRs:
+                      - 149.154.160.0/20
+                      - 91.108.4.0/22
