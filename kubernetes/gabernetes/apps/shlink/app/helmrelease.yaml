@@ -25,7 +25,7 @@ spec:
           geoip:
             image: &image
               repository: ghcr.io/getshlink/shlink
-              tag: 5.1.9-roadrunner@sha256:f53196709d040340e2795510856e5b4b5a254e9da16848b44f80c85529508eab
+              tag: 5.2.0-roadrunner@sha256:aad1bd26d468bac34f66f67b3d0c4d14717b1deef3fc2ae876340be8a3061fc4
               pullPolicy: IfNotPresent
             command:
               - sh
