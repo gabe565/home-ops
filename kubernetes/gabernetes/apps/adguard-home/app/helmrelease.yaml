@@ -87,7 +87,7 @@ spec:
           app:
             image:
               repository: ghcr.io/bakito/adguardhome-sync
-              tag: alpine-v0.10.2@sha256:2dad2700f78accdcb3847eff6814be6d8e3ea2701f9230ced1db95c8f4238cc3
+              tag: alpine-v0.10.3@sha256:62fff6b2dd48c2b40351659b684bb826a11b5f9286e0634122a4f0c69d9cca37
               pullPolicy: IfNotPresent
             args: [run]
             env:
