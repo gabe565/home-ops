@@ -5,7 +5,7 @@ metadata:
   namespace: nocturne
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:46ba69bb6b160e48bb5faaffa172d3025200e65737cf5c9196750206eaa4be1b
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:818f7c571aef296e5b78771330b3418f63302754686927948213cdb24770cc2b
   enableSuperuserAccess: true
   bootstrap:
     initdb:
