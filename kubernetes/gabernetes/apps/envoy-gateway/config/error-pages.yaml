@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/app-template-5.3.0/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: error-pages
+  namespace: envoy-gateway-system
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  chart:
+    spec:
+      chart: app-template
+      version: 5.3.0
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        namespace: flux-system
+        name: bjw-s
+  interval: 1h
+  driftDetection:
+    mode: enabled
+  values:
+    controllers:
+      error-pages:
+        type: job
+        annotations:
+          helm.sh/hook: post-install,post-upgrade
+          helm.sh/hook-delete-policy: before-hook-creation
+        serviceAccount:
+          identifier: error-pages
+        job:
+          backoffLimit: 3
+        pod:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: true
+          labels:
+            policy.gabe565.com/egress-kubeapi: "true"
+          securityContext:
+            runAsUser: 65534
+            runAsGroup: 65534
+            runAsNonRoot: true
+        containers:
+          app:
+            image:
+              repository: docker.io/library/alpine
+              tag: 3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+              pullPolicy: IfNotPresent
+            env:
+              HOME: /tmp
+              THEME: connection
+              CODES: 404 502 503 504
+              DETAILS: >-
+                <style>footer .details{margin-top:20px} footer .details ul{padding:0;font-size:.7em;list-style:none} footer .details code{padding-left:.3em} footer .details li:has(code:empty){display:none}</style>
+                <div class="details"><ul>
+                <li>Error: <code>%LOCAL_REPLY_BODY%</code></li>
+                <li>Host: <code>%REQ(:AUTHORITY)%</code></li>
+                <li>Original URI: <code>%REQ(:PATH)%</code></li>
+                <li>Request ID: <code>%REQ(X-REQUEST-ID)%</code></li>
+                <li>Timestamp: <code>%START_TIME%</code></li>
+                </ul></div>
+            command: [/bin/sh, -euc]
+            args:
+              - |
+                /pages/bin/builder --disable-l10n --out /tmp
+                for code in $CODES; do
+                  sed -e 's/%/%%/g' -e "s|^  <!---->\$|  $DETAILS|" "/tmp/$THEME/$code.html" > "/tmp/$code.html"
+                  /kubectl/bin/kubectl create configmap "error-pages-$code" \
+                    --from-file=response.body="/tmp/$code.html" \
+                    --dry-run=client -o yaml \
+                    | /kubectl/bin/kubectl label --local -f - -o yaml app.kubernetes.io/name=error-pages \
+                    | /kubectl/bin/kubectl apply --server-side --force-conflicts --field-manager=error-pages -f -
+                done
+            securityContext:
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+
+    serviceAccount:
+      error-pages: {}
+
+    rbac:
+      roles:
+        error-pages:
+          type: Role
+          rules:
+            - apiGroups: [""]
+              resources: [configmaps]
+              verbs: [get, create, patch]
+      bindings:
+        error-pages:
+          type: RoleBinding
+          roleRef:
+            identifier: error-pages
+          subjects:
+            - identifier: error-pages
+
+    persistence:
+      pages:
+        type: image
+        image:
+          repository: ghcr.io/tarampampam/error-pages
+          tag: 4.2.8-builder@sha256:7ce9e4654351d6647b4ff53fcc7f4829d466038500e137248f3328f9b5bdbc96
+      kubectl:
+        type: image
+        image:
+          repository: registry.k8s.io/kubectl
+          tag: v1.37.4@sha256:ffa73f706fa1bd37dee6b5300670334b0275a8754ac263f7623b1ff51e219c21
+      tmp:
+        type: emptyDir

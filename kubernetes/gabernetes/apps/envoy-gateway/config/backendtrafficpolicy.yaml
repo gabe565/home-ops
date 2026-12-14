@@ -18,3 +18,25 @@ spec:
       gzip: {}
     - type: Zstd
       zstd: {}
+  responseOverride:
+    - &errorPage
+      source: Local
+      match: {statusCodes: [{type: Value, value: 404}]}
+      response: &errorPageResponse
+        contentType: text/html; charset=utf-8
+        body: {type: ValueRef, valueRef: {group: "", kind: ConfigMap, name: error-pages-404}}
+    - <<: *errorPage
+      match: {statusCodes: [{type: Value, value: 502}]}
+      response:
+        <<: *errorPageResponse
+        body: {type: ValueRef, valueRef: {group: "", kind: ConfigMap, name: error-pages-502}}
+    - <<: *errorPage
+      match: {statusCodes: [{type: Value, value: 503}]}
+      response:
+        <<: *errorPageResponse
+        body: {type: ValueRef, valueRef: {group: "", kind: ConfigMap, name: error-pages-503}}
+    - <<: *errorPage
+      match: {statusCodes: [{type: Value, value: 504}]}
+      response:
+        <<: *errorPageResponse
+        body: {type: ValueRef, valueRef: {group: "", kind: ConfigMap, name: error-pages-504}}
