@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/tale/headplane
-              tag: 0.8.2@sha256:b053a0a6699d0a67be3f0d9bae8e7dbe35ed67ae8448412adcbad7ea49866faa
+              tag: 0.8.3@sha256:47ce50f6e8fe91431166083a0f0b57310a111d0a76472b4a7ecb8a662fb0e6d6
             probes:
               liveness: &probe
                 enabled: true
