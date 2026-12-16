@@ -58,6 +58,8 @@ spec:
           autoDiscoverUrl: https://${oidc_host}/.well-known/openid-configuration
           iconUrl: https://${oidc_host}/api/application-images/logo?light=true
           skip-local-2fa: true
+          group-claim-name: groups
+          admin-group: admin
       metrics:
         enabled: true
         serviceMonitor:
@@ -81,7 +83,7 @@ spec:
           PROTOCOL: smtp+starttls
           SMTP_PORT: "587"
         oauth2_client:
-          OPENID_CONNECT_SCOPES: email profile
+          OPENID_CONNECT_SCOPES: email profile groups
           ENABLE_AUTO_REGISTRATION: "true"
           ACCOUNT_LINKING: auto
           USERNAME: nickname
