@@ -56,7 +56,7 @@ spec:
           provider: openidConnect
           existingSecret: forgejo-oidc
           autoDiscoverUrl: https://${oidc_host}/.well-known/openid-configuration
-          iconUrl: https://${oidc_host}/api/application-images/logo?light=true
+          iconUrl: https://${oidc_host}/api/application-assets/logo?light=true
           skip-local-2fa: true
           group-claim-name: groups
           admin-group: admin

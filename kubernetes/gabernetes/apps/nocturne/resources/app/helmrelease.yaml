@@ -50,7 +50,7 @@ spec:
               ReleaseCheck__Enabled: "false"
               Oidc__Providers__0__Name: Pocket ID
               Oidc__Providers__0__IssuerUrl: https://${oidc_host}
-              Oidc__Providers__0__Icon: https://${oidc_host}/api/application-images/logo?light=false
+              Oidc__Providers__0__Icon: https://${oidc_host}/api/application-assets/logo?light=false
               Oidc__Providers__0__Scopes__0: openid
               Oidc__Providers__0__Scopes__1: profile
               Oidc__Providers__0__Scopes__2: email
