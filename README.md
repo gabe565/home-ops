@@ -269,6 +269,12 @@ This Git repository contains the following directories under [Kubernetes](./kube
     <td><a href="https://github.com/k8snetworkplumbingwg/multus-cni">multus</a></td>
   </tr>
   <tr>
+    <td>kube-volume-handoff</td>
+    <td><code>HelmRelease</code></td>
+    <td><a href="kubernetes/gabernetes/apps/kube-volume-handoff/resources/helmrelease.yaml">kube-volume-handoff</a></td>
+    <td></td>
+  </tr>
+  <tr>
     <td>lidarr</td>
     <td><code>HelmRelease</code></td>
     <td><a href="kubernetes/gabernetes/apps/lidarr/app/helmrelease.yaml">lidarr</a></td>
