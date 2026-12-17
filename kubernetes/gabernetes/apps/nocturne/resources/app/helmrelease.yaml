@@ -100,6 +100,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
 
       web:
+        strategy: RollingUpdate
         annotations:
           secret.reloader.stakater.com/reload: nocturne-env,postgres-web
         containers:
