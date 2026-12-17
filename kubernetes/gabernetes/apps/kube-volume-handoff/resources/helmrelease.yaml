@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/app-template-5.4.0/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-volume-handoff
+  namespace: kube-volume-handoff
+spec:
+  chart:
+    spec:
+      chart: app-template
+      version: 5.4.0
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        namespace: flux-system
+        name: bjw-s
+  interval: 1h
+  driftDetection:
+    mode: enabled
+  values:
+    controllers:
+      kube-volume-handoff:
+        strategy: Recreate
+        serviceAccount:
+          identifier: default
+        containers:
+          app:
+            image:
+              repository: ghcr.io/clevyr/kube-volume-handoff
+              tag: latest@sha256:04b594e93891544d5ae61695a74cff3ce093b00d4120291aa786e682c668d51d
+              pullPolicy: IfNotPresent
+            env:
+              TZ: America/Chicago
+              LOG_FORMAT: json
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: [ALL]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+        pod:
+          automountServiceAccountToken: true
+          labels:
+            policy.gabe565.com/egress-kubeapi: "true"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            seccompProfile: {type: RuntimeDefault}
+
+    serviceAccount:
+      default: {}
+
+    rbac:
+      roles:
+        handoff:
+          type: ClusterRole
+          rules:
+            - apiGroups: [""]
+              resources: [pods]
+              verbs: [list, watch]
+            - apiGroups: [""]
+              resources: [persistentvolumeclaims]
+              verbs: [get]
+            - apiGroups: [apps]
+              resources: [deployments]
+              verbs: [list, watch]
+            - apiGroups: [apps]
+              resources: [replicasets]
+              verbs: [get, patch]
+      bindings:
+        handoff:
+          type: ClusterRoleBinding
+          roleRef:
+            identifier: handoff
+          subjects:
+            - identifier: default
