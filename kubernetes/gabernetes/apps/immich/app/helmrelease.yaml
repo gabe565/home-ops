@@ -28,6 +28,7 @@ spec:
 
     controllers:
       server:
+        strategy: RollingUpdate
         containers:
           app:
             image:
@@ -50,6 +51,17 @@ spec:
                   name: valkey
                   key: valkey-password
               MPLCONFIGDIR: /tmp/matplotlib
+            probes:
+              liveness: &probe
+                enabled: true
+                type: HTTP
+                path: /api/server/ping
+              readiness: *probe
+              startup:
+                <<: *probe
+                spec:
+                  failureThreshold: 60
+                  periodSeconds: 5
             securityContext: &securityContext
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
