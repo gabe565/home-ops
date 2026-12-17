@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       vaultwarden:
+        annotations:
+          secret.reloader.stakater.com/reload: oidc
         labels:
           volume-handoff.clevyr.com/enabled: "true"
         strategy: RollingUpdate
@@ -44,6 +46,17 @@ spec:
               ORG_ATTACHMENT_LIMIT: "1000000" # 1GB
               USER_ATTACHMENT_LIMIT: "1000000" # 1GB
               USER_SEND_LIMIT: "1000000" # 1GB
+              SSO_ENABLED: "true"
+              SSO_AUTH_ONLY_NOT_SESSION: "true"
+              SSO_AUTHORITY: https://${oidc_host}
+              SSO_CLIENT_ID:
+                secretKeyRef:
+                  name: oidc
+                  key: client-id
+              SSO_CLIENT_SECRET:
+                secretKeyRef:
+                  name: oidc
+                  key: client-secret
             probes:
               liveness: &probe
                 enabled: true
@@ -76,6 +89,7 @@ spec:
                         app.kubernetes.io/name: vaultwarden
                         app.kubernetes.io/controller: vaultwarden
           labels:
+            policy.gabe565.com/egress-envoy-public: "true"
             policy.gabe565.com/egress-namespace: "true"
             policy.gabe565.com/egress-world: "true"
             policy.gabe565.com/ingress-envoy-public: "true"
@@ -86,6 +100,10 @@ spec:
             fsGroup: 65534
             fsGroupChangePolicy: OnRootMismatch
             seccompProfile: {type: RuntimeDefault}
+          hostAliases:
+            - ip: 10.43.0.20
+              hostnames:
+                - ${oidc_host}
 
     service:
       vaultwarden:
