@@ -20,7 +20,9 @@ spec:
   values:
     controllers:
       relax-sounds:
-        strategy: Recreate
+        labels:
+          volume-handoff.clevyr.com/enabled: "true"
+        strategy: RollingUpdate
         containers:
           main:
             image:
@@ -29,6 +31,17 @@ spec:
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
+            probes:
+              liveness: &probe
+                enabled: true
+                type: HTTP
+                path: /api/health
+              readiness: *probe
+              startup:
+                <<: *probe
+                spec:
+                  failureThreshold: 30
+                  periodSeconds: 5
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -38,6 +51,16 @@ spec:
                 cpu: 35m
                 memory: 32Mi
         pod:
+          affinity:
+            podAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  podAffinityTerm:
+                    topologyKey: kubernetes.io/hostname
+                    labelSelector:
+                      matchLabels:
+                        app.kubernetes.io/name: relax-sounds
+                        app.kubernetes.io/controller: relax-sounds
           labels:
             policy.gabe565.com/egress-namespace: "true"
             policy.gabe565.com/ingress-envoy-public: "true"
