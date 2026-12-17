@@ -271,7 +271,7 @@ This Git repository contains the following directories under [Kubernetes](./kube
   <tr>
     <td>kube-volume-handoff</td>
     <td><code>HelmRelease</code></td>
-    <td><a href="kubernetes/gabernetes/apps/kube-volume-handoff/resources/app/helmrelease.yaml">kube-volume-handoff</a></td>
+    <td><a href="kubernetes/gabernetes/apps/kube-volume-handoff/resources/helmrelease.yaml">kube-volume-handoff</a></td>
     <td></td>
   </tr>
   <tr>
