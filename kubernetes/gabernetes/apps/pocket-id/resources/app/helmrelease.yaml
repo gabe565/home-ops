@@ -22,7 +22,10 @@ spec:
       pocket-id:
         annotations:
           secret.reloader.stakater.com/reload: pocket-id-env,postgresql-app
-        strategy: Recreate
+        replicas: 2
+        strategy: RollingUpdate
+        podDisruptionBudget:
+          maxUnavailable: 1
         containers:
           app:
             image:
@@ -41,6 +44,7 @@ spec:
                   name: postgresql-app
                   key: uri
               FILE_BACKEND: database
+              HA_ENABLED: "true"
               GEOLITE_DB_URL: http://geoip-download.geoip/app/geoip_download?edition_id=GeoLite2-City&license_key=stub&suffix=tar.gz
               LOG_JSON: "true"
               OTEL_METRICS_EXPORTER: prometheus
@@ -78,6 +82,16 @@ spec:
             fsGroup: 65532
             fsGroupChangePolicy: OnRootMismatch
             seccompProfile: {type: RuntimeDefault}
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: pocket-id
+                  app.kubernetes.io/controller: pocket-id
+              matchLabelKeys:
+                - pod-template-hash
 
     service:
       pocket-id:
@@ -132,6 +146,17 @@ spec:
                   group: gateway.envoyproxy.io
                   kind: HTTPRouteFilter
                   name: pocket-id-webfinger
+
+    networkpolicies:
+      ha:
+        type: cilium
+        controller: pocket-id
+        ingress:
+          - fromControllers: [pocket-id]
+            toPorts:
+              - ports:
+                  - port: "1414"
+                    protocol: UDP
 
     rawResources:
       no-geoblock:
