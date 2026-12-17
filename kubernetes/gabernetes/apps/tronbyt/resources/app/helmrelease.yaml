@@ -20,8 +20,11 @@ spec:
   values:
     controllers:
       tronbyt:
+        labels:
+          volume-handoff.clevyr.com/enabled: "true"
         annotations:
           secret.reloader.stakater.com/reload: valkey
+        strategy: RollingUpdate
         containers:
           alpine:
             image:
@@ -82,6 +85,16 @@ spec:
                 memory: 128Mi
         pod:
           terminationGracePeriodSeconds: 1
+          affinity:
+            podAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  podAffinityTerm:
+                    topologyKey: kubernetes.io/hostname
+                    labelSelector:
+                      matchLabels:
+                        app.kubernetes.io/name: tronbyt
+                        app.kubernetes.io/controller: tronbyt
           labels:
             policy.gabe565.com/egress-home-assistant: "true"
             policy.gabe565.com/egress-namespace: "true"
