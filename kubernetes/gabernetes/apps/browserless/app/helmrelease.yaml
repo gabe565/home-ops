@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/browserless/chromium
-              tag: v2.65.1@sha256:0bfd12e9931d65a671617a5cfb32a65e67c707105d3a1edaa361ed82c63fde83
+              tag: v2.66.1@sha256:1355e223cb9c211630a6dd3df22e5c4b1a91472c49e56426a30ed4d609c31c60
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
