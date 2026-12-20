@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/mend/renovate-ce
-              tag: 15.13.0@sha256:b632817258dd430142ff0aa6bec0c2c8700adb988daf8cb9a0905eb822c6c361
+              tag: 16.1.0@sha256:67eabb67ec1dda93ba5f31912c08836184412318e384df13f21da3d8545ebdeb
               pullPolicy: IfNotPresent
             env:
               MEND_RNV_ACCEPT_TOS: "y"
