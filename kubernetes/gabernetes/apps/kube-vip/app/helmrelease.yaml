@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kube-vip/kube-vip
-              tag: v1.3.2@sha256:50b25c001fe19628a932b42ec6f8ec31bb65a5e1811a723a57ceddbc5cd5aade
+              tag: v1.3.3@sha256:6ffacb684a7931640c402e41c027e3a45ec687df648eb3ade28943893248312f
               pullPolicy: IfNotPresent
             args:
               - manager
