@@ -17,6 +17,11 @@ spec:
   driftDetection:
     mode: enabled
   values:
+    image:
+      registry: code.forgejo.org
+      repository: forgejo/forgejo
+      tag: 17.0.4-rootless
+
     strategy:
       type: Recreate
 
