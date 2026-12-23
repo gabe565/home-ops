@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - letsencrypt-dns01.yaml
   - letsencrypt-http01.yaml
+  - selfsigned.yaml
+  - default-tls.yaml
