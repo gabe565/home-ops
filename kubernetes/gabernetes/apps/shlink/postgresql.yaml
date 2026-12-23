@@ -5,7 +5,7 @@ metadata:
   namespace: shlink
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:46ba69bb6b160e48bb5faaffa172d3025200e65737cf5c9196750206eaa4be1b
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-minimal-trixie@sha256:cc034525dd9b064022fdd72fb3653167fcd396e1bcfa0aea5f6185e1ac374b52
   enableSuperuserAccess: true
   bootstrap:
     initdb:
