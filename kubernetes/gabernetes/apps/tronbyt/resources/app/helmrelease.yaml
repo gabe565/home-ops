@@ -40,7 +40,7 @@ spec:
           app:
             image:
               repository: ghcr.io/tronbyt/server
-              tag: latest@sha256:279af92ffaece6f2e7259fbfd8bd82487dc1135ba705727a2f8f27c2fa2a67b1
+              tag: latest@sha256:a63e50b0df4b05ee372b36b04a106949a8383a0526f4af4c8f3ff87f32858bea
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
