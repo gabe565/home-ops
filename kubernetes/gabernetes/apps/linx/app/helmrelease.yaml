@@ -41,6 +41,8 @@ spec:
               LINX_S3_ENDPOINT: ${s3_endpoint}
               LINX_S3_REGION: us-central-1
               LINX_S3_BUCKET: linx
+              LINX_S3_PUBLIC_ENDPOINT: https://${s3_url}
+              LINX_S3_PRESIGNED_URLS: "true"
             envFrom:
               - secretRef:
                   name: envs
