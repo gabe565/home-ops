@@ -60,6 +60,14 @@
         "fullOverride: ['\"]?(?<depName>[^\\s:@'\"]+):(?<currentValue>[^\\s@'\"]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["\\.yaml$"],
+      "matchStrings": [
+        "https:\\/\\/github\\.com\\/(?<depName>[^\\/\\s]+\\/[^\\/\\s]+)\\/releases\\/download\\/(?<currentValue>[^\\/\\s]+)\\/\\S+\\s+\\w*sha256=(?<currentDigest>[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "github-release-attachments"
     }
   ],
   "packageRules": [
