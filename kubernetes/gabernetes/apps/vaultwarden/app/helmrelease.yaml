@@ -48,6 +48,7 @@ spec:
               USER_SEND_LIMIT: "1000000" # 1GB
               SSO_ENABLED: "true"
               SSO_AUTH_ONLY_NOT_SESSION: "true"
+              SSO_TRUSTED_DEVICE_ENCRYPTION: "true"
               SSO_AUTHORITY: https://${oidc_host}
               SSO_CLIENT_ID:
                 secretKeyRef:
