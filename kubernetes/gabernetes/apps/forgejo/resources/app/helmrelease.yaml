@@ -20,7 +20,7 @@ spec:
     image:
       registry: code.forgejo.org
       repository: forgejo/forgejo
-      tag: 17.0.4-rootless
+      tag: 17.0.5-rootless
 
     strategy:
       type: Recreate
