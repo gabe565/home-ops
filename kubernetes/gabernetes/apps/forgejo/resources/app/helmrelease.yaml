@@ -41,6 +41,30 @@ spec:
       claimName: forgejo
       storageClass: longhorn-ssd
 
+    # language=sh
+    initPreScript: |
+      base_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/1.9.0/theme-github-base.tar.gz
+      base_sha256=e1c80d2df9d4c6aa6857eb6a664772ff7be235f29c0faa3f62302b69139b9a63
+      templates_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/1.9.0/theme-github-templates.tar.gz
+      templates_sha256=b64e9b94e17c8f821caf3f72c413d04c1be6207f0db0664d4438b9824cc3dd1d
+      theme_id="$base_sha256 $templates_sha256"
+      if [ "$(cat /data/gitea/templates/.theme-id 2>/dev/null)" != "$theme_id" ]; then
+        if curl -fsSL --retry 3 --max-time 60 -o /tmp/base.tar.gz "$base_url" \
+          && curl -fsSL --retry 3 --max-time 60 -o /tmp/templates.tar.gz "$templates_url" \
+          && echo "$base_sha256  /tmp/base.tar.gz" | sha256sum -c - \
+          && echo "$templates_sha256  /tmp/templates.tar.gz" | sha256sum -c -
+        then
+          rm -rf /data/gitea/public /data/gitea/templates
+          mkdir -p /data/gitea/public/assets/css
+          tar -xzf /tmp/templates.tar.gz -C /data/gitea
+          tar -xzf /tmp/base.tar.gz -C /data/gitea/public/assets/css
+          echo "$theme_id" > /data/gitea/templates/.theme-id
+        else
+          echo "Failed to install GitHub theme" >&2
+        fi
+        rm -f /tmp/base.tar.gz /tmp/templates.tar.gz
+      fi
+
     httpRoute:
       enabled: true
       parentRefs:
@@ -94,6 +118,8 @@ spec:
           USERNAME: nickname
           UPDATE_AVATAR: "true"
         ui:
+          DEFAULT_THEME: github-auto
+          THEMES: github-auto,github-light,github-dark,github-soft-dark
           SHOW_USER_EMAIL: "false"
         security:
           MIN_PASSWORD_LENGTH: "8"
