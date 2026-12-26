@@ -1,3 +1,6 @@
+stores:
+  yaml:
+    indent: 2
 creation_rules:
   - path_regex: \.ya?ml$
     encrypted_regex: ^(data|stringData)$
