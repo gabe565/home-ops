@@ -30,7 +30,7 @@ spec:
         policy.gabe565.com/ingress-envoy-public: "true"
         policy.gabe565.com/ingress-prometheus: "true"
       annotations:
-        secret.reloader.stakater.com/reload: forgejo-env,forgejo-admin,forgejo-oidc,postgresql-app
+        secret.reloader.stakater.com/reload: forgejo-env,forgejo-admin,forgejo-oidc,postgresql-app,forgejo-init
       env:
         - name: TZ
           value: America/Chicago
