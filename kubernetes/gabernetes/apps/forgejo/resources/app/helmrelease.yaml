@@ -41,10 +41,10 @@ spec:
 
     # language=sh
     initPreScript: |
-      base_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/1.9.0/theme-github-base.tar.gz
-      base_sha256=e1c80d2df9d4c6aa6857eb6a664772ff7be235f29c0faa3f62302b69139b9a63
-      templates_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/1.9.0/theme-github-templates.tar.gz
-      templates_sha256=b64e9b94e17c8f821caf3f72c413d04c1be6207f0db0664d4438b9824cc3dd1d
+      base_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.0.2/theme-github-base.tar.gz
+      base_sha256=5f64f3652013a9939419fa7908ccb4526fa17bc822e2a88c527ea67b89887896
+      templates_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.0.2/theme-github-templates.tar.gz
+      templates_sha256=fbaf00b650f9428420189ecdd891ee1adc11003d6a9c64c5df417c500eddcee6
       theme_id="$base_sha256 $templates_sha256"
       if [ "$(cat /data/gitea/templates/.theme-id 2>/dev/null)" != "$theme_id" ]; then
         if curl -fsSL --retry 3 --max-time 60 -o /tmp/base.tar.gz "$base_url" \
