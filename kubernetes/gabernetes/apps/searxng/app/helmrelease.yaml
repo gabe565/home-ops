@@ -26,7 +26,7 @@ spec:
           config-yampl:
             image:
               repository: ghcr.io/clevyr/yampl
-              tag: 0.10.1@sha256:0287bbaa7e3574379839c42d8b60b1a86d2ddf4891b5ada216f990f3e1cbb7cf
+              tag: 0.11.0@sha256:4f9e558cdafd2b710ba65d3a1684a9e8f8699591330d5eeb5f0311a3d121d0d7
               pullPolicy: IfNotPresent
             envFrom:
               - secretRef:
