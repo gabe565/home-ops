@@ -47,6 +47,7 @@ spec:
       templates_sha256=fbaf00b650f9428420189ecdd891ee1adc11003d6a9c64c5df417c500eddcee6
       theme_id="$base_sha256 $templates_sha256"
       if [ "$(cat /data/gitea/templates/.theme-id 2>/dev/null)" != "$theme_id" ]; then
+        echo "Downloading GitHub theme from $base_url and $templates_url"
         if curl -fsSL --retry 3 --max-time 60 -o /tmp/base.tar.gz "$base_url" \
           && curl -fsSL --retry 3 --max-time 60 -o /tmp/templates.tar.gz "$templates_url" \
           && echo "$base_sha256  /tmp/base.tar.gz" | sha256sum -c - \
@@ -57,6 +58,7 @@ spec:
           tar -xzf /tmp/templates.tar.gz -C /data/gitea
           tar -xzf /tmp/base.tar.gz -C /data/gitea/public/assets/css
           echo "$theme_id" > /data/gitea/templates/.theme-id
+          echo "Installed GitHub theme"
         else
           echo "Failed to install GitHub theme" >&2
         fi
