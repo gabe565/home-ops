@@ -30,7 +30,6 @@ spec:
     requests:
       memory: 320Mi
       cpu: 15m
-  smartShutdownTimeout: 1
   stopDelay: 300
   primaryLease:
     leaseDurationSeconds: 60

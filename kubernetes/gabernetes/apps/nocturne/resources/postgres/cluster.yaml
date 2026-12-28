@@ -50,7 +50,6 @@ spec:
     requests:
       memory: 320Mi
       cpu: 35m
-  smartShutdownTimeout: 1
   stopDelay: 300
   postgresql:
     parameters:
