@@ -56,7 +56,7 @@ spec:
     persistence:
       runitor:
         type: image
-        image: ghcr.io/bdd/runitor:v1.4.1-alpine@sha256:6615cb301e31efeab3f6084b66972bd66da3fe484356e2c912a3814229b02079
+        image: ghcr.io/bdd/runitor:v1.4.1-alpine@sha256:c9af2f9581126e1ba51b7a831ed4478629c9c065886bde62e49b37e7b36ee269
         globalMounts:
           - path: /tmp/bin
             subPath: usr/local/bin
