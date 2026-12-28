@@ -94,6 +94,7 @@ spec:
         serviceMonitor:
           enabled: true
       config:
+        APP_NAME: Forgejo
         server:
           ROOT_URL: https://${app_url}
           DISABLE_SSH: "true"
