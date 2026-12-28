@@ -1,0 +1,18 @@
+{{template "base/head" .}}
+<style>
+	.full.height:has(> .home) { display: flex; flex-direction: column; padding-bottom: 0 }
+	.page-content.home { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 0 }
+	.page-content.home > .theme-home-hero { margin: 0; padding-block: 48px; border: 0 }
+</style>
+<div role="main" aria-label="{{ctx.Locale.Tr "home"}}" class="page-content home">
+	<section class="theme-home-hero">
+		<img class="logo" width="64" height="64" src="{{AssetUrlPrefix}}/img/logo.svg" alt="{{ctx.Locale.Tr "logo"}}">
+		<h1>{{AppDisplayName}}</h1>
+		<p>{{ctx.Locale.Tr "startpage.app_desc"}}</p>
+		<div class="theme-home-actions">
+			<a class="ui primary button theme-control theme-control-wide" rel="nofollow" href="{{AppSubUrl}}/user/login">{{ctx.Locale.Tr "sign_in"}}</a>
+			<a class="ui button theme-control theme-control-wide" href="{{AppSubUrl}}/explore/repos">{{svg "octicon-repo"}} Browse repos</a>
+		</div>
+	</section>
+</div>
+{{template "base/footer" .}}

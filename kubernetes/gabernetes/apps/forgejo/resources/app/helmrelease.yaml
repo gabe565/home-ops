@@ -30,6 +30,7 @@ spec:
         policy.gabe565.com/ingress-envoy-public: "true"
         policy.gabe565.com/ingress-prometheus: "true"
       annotations:
+        configmap.reloader.stakater.com/reload: forgejo-templates
         secret.reloader.stakater.com/reload: forgejo-env,forgejo-admin,forgejo-oidc,postgresql-app,forgejo-init
       env:
         - name: TZ
@@ -38,6 +39,16 @@ spec:
     persistence:
       claimName: forgejo
       storageClass: longhorn-ssd
+
+    extraVolumes:
+      - name: templates
+        configMap:
+          name: forgejo-templates
+    extraContainerVolumeMounts:
+      - name: templates
+        mountPath: /data/gitea/templates/home.tmpl
+        subPath: home.tmpl
+        readOnly: true
 
     # language=sh
     initPreScript: |
