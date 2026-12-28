@@ -61,7 +61,7 @@ spec:
             command: [/bin/sh, -euc]
             args:
               - |
-                /pages/bin/builder --disable-l10n --out /tmp
+                /pages/bin/builder --disable-l10n --add-code '503=Service Unavailable|The server is temporarily overloaded or down' --out /tmp
                 for code in $CODES; do
                   sed -e 's/%/%%/g' -e "s|^  <!---->\$|  $DETAILS|" "/tmp/$THEME/$code.html" > "/tmp/$code.html"
                   /kubectl/bin/kubectl create configmap "error-pages-$code" \
