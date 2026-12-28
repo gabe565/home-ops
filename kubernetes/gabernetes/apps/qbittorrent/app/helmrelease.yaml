@@ -36,7 +36,6 @@ spec:
               VPN_TYPE: wireguard
               FIREWALL_INPUT_PORTS: "8080"
               DOT: "off"
-              DNS_ADDRESS: 10.8.0.1
               WIREGUARD_MTU: "1390"
               VERSION_INFORMATION: "off"
               FIREWALL_VPN_INPUT_PORTS: ${bittorrent_port}
@@ -101,6 +100,9 @@ spec:
                 cpu: 10m
                 memory: 192Mi
         pod:
+          dnsPolicy: None
+          dnsConfig:
+            nameservers: [10.8.0.1]
           labels:
             policy.gabe565.com/ingress-envoy-public: "true"
           securityContext:
