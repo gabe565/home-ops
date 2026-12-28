@@ -5,6 +5,7 @@ resources:
   - helmrepository.yaml
   - metrics-route.yaml
   - securitypolicy.yaml
+  - signin-route.yaml
 configMapGenerator:
   - name: forgejo-templates
     options:

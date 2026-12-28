@@ -1,0 +1,31 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: forgejo-signin
+  namespace: forgejo
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: envoy-gateway-system
+      name: public
+  hostnames:
+    - ${app_url}
+  rules:
+    # Failed sign-ins go to /user/login without redirect_to, so matching it avoids a loop
+    - matches:
+        - method: GET
+          path:
+            type: Exact
+            value: /user/login
+          queryParams:
+            - type: RegularExpression
+              name: redirect_to
+              value: .+
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 302
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /user/oauth2/pocket-id
