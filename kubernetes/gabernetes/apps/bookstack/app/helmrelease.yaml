@@ -25,7 +25,7 @@ spec:
           bookstack:
             image:
               repository: ghcr.io/linuxserver/bookstack
-              tag: version-v26.12.1@sha256:cf3c407ddca8e1bdfac13d0ef46e9c8cc1ae9972ac4b417a153fc5c7e90b3b78
+              tag: version-v26.12.1@sha256:24ccccb15a4f5b8de01eee6c0a8a59482977a8286a0699b357a152f8ea2e760e
               pullPolicy: IfNotPresent
             env:
               TZ: America/Chicago
