@@ -27,6 +27,9 @@ spec:
               repository: ghcr.io/gabe565/geoip-cache-proxy
               tag: 0.2.1@sha256:94f290f3a47acb3632b7296f283ce533622b355de9c6945ba04c8c7e977088f2
               pullPolicy: Always
+            envFrom:
+              - secretRef:
+                  name: geoip-auth
             env:
               TZ: America/Chicago
               GEOIP_LOG_LEVEL: debug
@@ -34,11 +37,8 @@ spec:
               GEOIP_REDIS_HOST: valkey
               GEOIP_REDIS_PASSWORD:
                 secretKeyRef:
-                  name: valkey
+                  name: valkey-auth
                   key: valkey-password
-            envFrom:
-              - secretRef:
-                  name: geoip-auth
             securityContext:
               readOnlyRootFilesystem: true
             probes:

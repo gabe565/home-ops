@@ -150,11 +150,6 @@ spec:
           pixma.conf: |
             bjnp://192.168.2.8
 
-    secrets:
-      scantopl:
-        stringData:
-          PLTOKEN: ${paperless_token}
-
     networkpolicies:
       scanner:
         controller: scanservjs

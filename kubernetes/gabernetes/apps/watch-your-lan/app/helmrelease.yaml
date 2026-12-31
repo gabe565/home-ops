@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       watch-your-lan:
+        annotations:
+          secret.reloader.stakater.com/reload: watch-your-lan-env
         strategy: RollingUpdate
         containers:
           app:
@@ -27,6 +29,9 @@ spec:
               repository: ghcr.io/aceberg/watchyourlan
               tag: 2.1.4@sha256:f77532ca7c3c9a4398cb094df7674013a3d7fcf4699386f1e456c24df6fef00e
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: watch-your-lan-env
             env:
               TZ: America/Chicago
               ARP_STRS_JOINED: -gNx ${internal_subnet} -I net1
@@ -37,7 +42,6 @@ spec:
                 secretKeyRef:
                   name: postgresql-app
                   key: uri
-              SHOUTRRR_URL: ${shoutrrr_url}
             probes:
               startup:
                 enabled: true

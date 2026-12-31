@@ -20,23 +20,26 @@ spec:
   values:
     controllers:
       open-webui:
+        annotations:
+          secret.reloader.stakater.com/reload: open-webui-env
         containers:
           app:
             image:
               repository: ghcr.io/open-webui/open-webui
               tag: v0.14.3@sha256:49abb55aed2a250949a39c37078a997b8ab3df6a4dee1affc3e52f706349d076
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: open-webui-env
             env:
               TZ: America/Chicago
               HOME: /nonexistent
               GLOBAL_LOG_LEVEL: WARNING
-              WEBUI_SECRET_KEY: ${secret_key}
               CORS_ALLOW_ORIGIN: https://${app_url}
               DATABASE_URL:
                 secretKeyRef:
                   name: postgresql-app
                   key: uri
-              OPENAI_API_KEY: ${openai_api_key}
               ENABLE_LITELLM: "false"
               ENABLE_LOGIN_FORM: "false"
               WEBUI_AUTH_TRUSTED_EMAIL_HEADER: X-User-Email

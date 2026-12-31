@@ -20,6 +20,7 @@ spec:
     controllers:
       searxng:
         annotations:
+          secret.reloader.stakater.com/reload: searxng-env
           configmap.reloader.stakater.com/reload: searxng-config
         strategy: RollingUpdate
         initContainers:
@@ -40,9 +41,11 @@ spec:
             image:
               repository: ghcr.io/searxng/searxng
               tag: latest
+            envFrom:
+              - secretRef:
+                  name: searxng-env
             env:
               TZ: America/Chicago
-              SEARXNG_SECRET: ${searxng_secret}
               SEARXNG_URL: https://${app_url}
               UWSGI_WORKERS: "1"
             probes:

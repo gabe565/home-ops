@@ -29,11 +29,12 @@ spec:
               repository: ghcr.io/gabe565/webos-dev-mode
               tag: 0.0.1@sha256:67761dd343e6fafa7742afe4f04272768b69702f59b98e00d5964dde313639c6
               pullPolicy: Always
+            envFrom:
+              - secretRef:
+                  name: webos-dev-mode-env
             env:
               TZ: America/Chicago
-              WEBOS_TOKEN: ${webos_token}
               HC_API_URL: http://healthchecks.healthchecks:8000/ping
-              CHECK_UUID: ${healthchecks_uuid}
             command:
               - /tmp/bin/runitor
               - webos-dev-mode

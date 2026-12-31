@@ -23,6 +23,8 @@ spec:
   values:
     controllers:
       valkey:
+        annotations:
+          secret.reloader.stakater.com/reload: valkey-auth
         containers:
           valkey:
             image:
@@ -36,8 +38,3 @@ spec:
     persistence:
       data:
         type: emptyDir
-
-    secrets:
-      valkey:
-        stringData:
-          valkey-password: ${valkey_password}

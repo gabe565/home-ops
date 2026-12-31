@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       monica:
+        annotations:
+          secret.reloader.stakater.com/reload: monica-env
         strategy: RollingUpdate
         initContainers:
           copy:
@@ -39,6 +41,9 @@ spec:
               requests:
                 cpu: 10m
                 memory: 80Mi
+            envFrom:
+              - secretRef:
+                  name: monica-env
             env:
               TZ: America/Chicago
               APP_ENV: production
@@ -46,34 +51,24 @@ spec:
               APP_URL: https://${app_url}
               CHECK_VERSION: "false"
               SESSION_LIFETIME: "240"
-              APP_KEY: ${app_key}
 
               DB_HOST: mariadb
               DB_DATABASE: monica
               DB_USERNAME: monica
               DB_PASSWORD:
                 secretKeyRef:
-                  name: mariadb
+                  name: mariadb-auth
                   key: mariadb-password
 
-              MAIL_PASSWORD: ${mail_password}
-              LOCATION_IQ_API_KEY: ${location_iq_api_key}
-              DARKSKY_API_KEY: ${darksky_api_key}
-
               FILESYSTEM_DISK: s3
-              AWS_ACCESS_KEY_ID: ${s3_access_key}
-              AWS_SECRET_ACCESS_KEY: ${s3_secret_key}
               AWS_DEFAULT_REGION: us-central-1
               AWS_BUCKET: monica
               AWS_ENDPOINT: https://${s3_url}
               AWS_USE_PATH_STYLE_ENDPOINT: "true"
 
               MAIL_MAILER: smtp
-              MAIL_HOST: ${smtp_host}
               MAIL_PORT: 587
-              MAIL_USERNAME: ${smtp_username}
               MAIL_ENCRYPTION: tls
-              MAIL_FROM_ADDRESS: ${smtp_username}
               MAIL_FROM_NAME: Cook Contacts
 
               ENABLE_GEOLOCATION: "true"

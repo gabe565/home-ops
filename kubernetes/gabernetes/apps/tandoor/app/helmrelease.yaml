@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       tandoor:
+        annotations:
+          secret.reloader.stakater.com/reload: tandoor-env
         strategy: RollingUpdate
         initContainers:
           collectstatic: &container
@@ -27,13 +29,15 @@ spec:
               repository: ghcr.io/tandoorrecipes/recipes
               tag: 2.7.9@sha256:a131a8a43fa3811c1e5127f73059c95324c0fd6208564f29f2109fd5b2b84424
             command: [python, manage.py, collectstatic, --noinput]
+            envFrom:
+              - secretRef:
+                  name: tandoor-env
             env:
               TZ: America/Chicago
               PATH: /opt/recipes/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               VIRTUAL_ENV: /opt/recipes/venv
 
               ALLOWED_HOSTS: "*"
-              SECRET_KEY: ${secret_key}
               FRACTION_PREF_DEFAULT: "1"
               DEBUG: "0"
 
@@ -47,8 +51,6 @@ spec:
                   key: password
 
               S3_ENDPOINT_URL: ${s3_url}
-              S3_ACCESS_KEY: ${s3_access_key}
-              S3_SECRET_ACCESS_KEY: ${s3_secret_key}
               S3_BUCKET_NAME: tandoor
               S3_REGION_NAME: us-central-1
 

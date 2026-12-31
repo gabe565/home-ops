@@ -42,9 +42,3 @@ spec:
         accessMode: ReadWriteOnce
         size: 8Gi
         retain: true
-
-    secrets:
-      mariadb:
-        stringData:
-          mariadb-root-password: ${mariadb_root_password}
-          mariadb-password: ${mariadb_password}

@@ -20,16 +20,19 @@ spec:
   values:
     controllers:
       portfolio:
+        annotations:
+          secret.reloader.stakater.com/reload: portfolio-env
         strategy: Recreate
         containers:
           app:
             image:
               repository: ghcr.io/gabe565/portfolio
               tag: 2.6.1@sha256:910ef36d625f9903000daedc23f6c9d002211db75697c529e56d4acd3ae6b628 #yampl {{ .tag }}@{{ .digest }}
+            envFrom:
+              - secretRef:
+                  name: portfolio-env
             env:
               TZ: America/Chicago
-              TURNSTILE_SECRET: ${turnstile_secret}
-              MAPBOX_TOKEN: ${mapbox_token}
             probes:
               startup:
                 enabled: true

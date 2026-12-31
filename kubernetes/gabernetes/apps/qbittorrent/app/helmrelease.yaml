@@ -29,6 +29,9 @@ spec:
               tag: v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6
               pullPolicy: IfNotPresent
             restartPolicy: Always
+            envFrom:
+              - secretRef:
+                  name: qbittorrent-gluetun
             env:
               HEALTH_VPN_DURATION_INITIAL: 120s
               HEALTH_SUCCESS_WAIT_DURATION: 120s
@@ -39,9 +42,6 @@ spec:
               WIREGUARD_MTU: "1390"
               VERSION_INFORMATION: "off"
               FIREWALL_VPN_INPUT_PORTS: ${bittorrent_port}
-              WIREGUARD_PRIVATE_KEY: ${wireguard_private_key}
-              WIREGUARD_ADDRESSES: ${wireguard_addresses}
-              WIREGUARD_PUBLIC_KEY: ${wireguard_public_key}
               WIREGUARD_ENDPOINT_IP: ${wireguard_endpoint_ip}
               WIREGUARD_ENDPOINT_PORT: ${wireguard_endpoint_port}
             lifecycle:

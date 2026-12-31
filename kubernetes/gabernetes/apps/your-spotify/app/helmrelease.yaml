@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       server:
+        annotations:
+          secret.reloader.stakater.com/reload: your-spotify-env
         strategy: RollingUpdate
         containers:
           server:
@@ -27,16 +29,17 @@ spec:
               repository: ghcr.io/yooooomi/your_spotify_server
               tag: 1.20.0@sha256:624ea009f2ef9d877989bee9c7913ac66840449f566517871696c31a8ea13ddf
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: your-spotify-env
             env:
               TIMEZONE: America/Chicago
               API_ENDPOINT: https://${app_url}/api
               CLIENT_ENDPOINT: https://${app_url}
-              SPOTIFY_PUBLIC: ${spotify_public}
-              SPOTIFY_SECRET: ${spotify_secret}
               MONGO_NO_ADMIN_RIGHTS: "true"
               DB_PASSWORD:
                 secretKeyRef:
-                  name: mongodb
+                  name: mongodb-auth
                   key: mongodb-passwords
               MONGO_ENDPOINT: mongodb://your-spotify:$(DB_PASSWORD)@mongodb/your-spotify
             probes: &probes

@@ -96,4 +96,4 @@ spec:
         accessMode: ReadWriteOnce
       mariadb:
         type: secret
-        name: mariadb
+        name: mariadb-auth

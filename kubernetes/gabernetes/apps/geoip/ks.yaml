@@ -31,7 +31,3 @@ spec:
     kind: GitRepository
     namespace: flux-system
     name: home-ops
-  postBuild:
-    substituteFrom:
-      - kind: Secret
-        name: valkey-vars

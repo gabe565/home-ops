@@ -21,13 +21,16 @@ spec:
     controllers:
       renovate:
         annotations:
-          secret.reloader.stakater.com/reload: renovate-env,valkey
+          secret.reloader.stakater.com/reload: renovate-env,valkey-auth
         containers:
           app:
             image:
               repository: ghcr.io/mend/renovate-ce
               tag: 15.13.0@sha256:b632817258dd430142ff0aa6bec0c2c8700adb988daf8cb9a0905eb822c6c361
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: renovate-env
             env:
               MEND_RNV_ACCEPT_TOS: "y"
               LOG_LEVEL: info
@@ -38,7 +41,6 @@ spec:
               RENOVATE_PAGINATE_ALL: "true"
               MEND_RNV_ADMIN_API_ENABLED: "true"
               MEND_RNV_REPORTING_ENABLED: "true"
-              MEND_RNV_SERVER_API_SECRET: ${api_secret}
               MEND_RNV_DATA_HANDLER_TYPE: postgresql
               RENOVATE_REPOSITORY_CACHE: enabled
               RENOVATE_REPOSITORY_CACHE_TYPE: s3://renovate/repo_cache/
@@ -52,12 +54,9 @@ spec:
                   key: password
               REDIS_PASSWORD:
                 secretKeyRef:
-                  name: valkey
+                  name: valkey-auth
                   key: valkey-password
               RENOVATE_REDIS_URL: redis://:$(REDIS_PASSWORD)@valkey:6379/0
-            envFrom:
-              - secretRef:
-                  name: renovate-env
             resources:
               requests:
                 cpu: 250m

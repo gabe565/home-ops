@@ -28,7 +28,8 @@ spec:
           - /metadata/annotations/prometheus-operator-validated
   values:
     grafana:
-      adminPassword: ${grafana_admin_password}
+      admin:
+        existingSecret: grafana-admin
       podLabels:
         policy.gabe565.com/egress-envoy-public: "true"
         policy.gabe565.com/egress-kubeapi: "true"
@@ -119,6 +120,7 @@ spec:
                   severity: critical
     alertmanager:
       alertmanagerSpec:
+        secrets: [alertmanager-telegram]
         podMetadata:
           labels:
             policy.gabe565.com/egress-namespace: "true"
@@ -142,7 +144,7 @@ spec:
           - name: "null"
           - name: telegram
             telegram_configs:
-              - bot_token: ${telegram_bot_token}
+              - bot_token_file: /etc/alertmanager/secrets/alertmanager-telegram/bot-token
                 chat_id: ${telegram_chat_id}
                 send_resolved: false
     prometheus:
@@ -170,6 +172,9 @@ spec:
         containers:
           - name: vpn
             image: ghcr.io/tailscale/tailscale:v1.106.4
+            envFrom:
+              - secretRef:
+                  name: prometheus-vpn
             env:
               - name: POD_NAME
                 valueFrom:
@@ -183,8 +188,6 @@ spec:
                 value: prometheus
               - name: TS_KUBE_SECRET
                 value: tailscale-state
-              - name: TS_AUTHKEY
-                value: ${vpn_auth_key}
               - name: TS_AUTH_ONCE
                 value: "true"
             livenessProbe: &probe

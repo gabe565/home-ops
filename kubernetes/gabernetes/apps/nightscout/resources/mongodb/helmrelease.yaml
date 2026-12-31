@@ -46,9 +46,3 @@ spec:
         accessMode: ReadWriteOnce
         size: 8Gi
         retain: true
-
-    secrets:
-      mongodb:
-        stringData:
-          mongodb-root-password: ${mongodb_root_password}
-          mongodb-passwords: ${mongodb_password}

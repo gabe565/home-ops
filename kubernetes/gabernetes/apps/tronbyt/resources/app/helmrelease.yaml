@@ -23,7 +23,7 @@ spec:
         labels:
           volume-handoff.clevyr.com/enabled: "true"
         annotations:
-          secret.reloader.stakater.com/reload: valkey
+          secret.reloader.stakater.com/reload: valkey-auth
         strategy: RollingUpdate
         containers:
           alpine:
@@ -56,7 +56,7 @@ spec:
                   name: postgresql-app
               REDIS_PASSWORD:
                 secretKeyRef:
-                  name: valkey
+                  name: valkey-auth
                   key: valkey-password
               REDIS_URL:
                 dependsOn: REDIS_PASSWORD

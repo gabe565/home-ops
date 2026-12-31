@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       headscale:
+        annotations:
+          secret.reloader.stakater.com/reload: headscale-env,headscale-config
         strategy: RollingUpdate
         containers:
           app:
@@ -28,6 +30,9 @@ spec:
               tag: v0.29.9@sha256:283bc78297214ae91da36c90ac0ee71c81a98afc2d47e0f4bd1eecde049ae1c8
               pullPolicy: IfNotPresent
             command: [headscale, serve]
+            envFrom:
+              - secretRef:
+                  name: headscale-env
             env:
               HEADSCALE_SERVER_URL: https://${app_url}
               HEADSCALE_LISTEN_ADDR: 0.0.0.0:8080
@@ -55,8 +60,6 @@ spec:
               HEADSCALE_DNS_BASE_DOMAIN: ${base_domain}
 
               HEADSCALE_OIDC_ISSUER: https://${oidc_host}
-              HEADSCALE_OIDC_CLIENT_ID: ${oidc_client_id}
-              HEADSCALE_OIDC_CLIENT_SECRET: ${oidc_client_secret}
               HEADSCALE_OIDC_PKCE_ENABLED: "true"
 
               HEADSCALE_DATABASE_TYPE: postgres
@@ -114,7 +117,7 @@ spec:
     persistence:
       config:
         type: secret
-        identifier: config
+        name: headscale-config
         globalMounts:
           - path: /etc/headscale
       tmp:
@@ -171,14 +174,6 @@ spec:
                 name: "{{ .Release.Name }}"
             authorization:
               defaultAction: Allow
-
-    secrets:
-      config:
-        enabled: true
-        stringData:
-          config.yaml: "{}"
-          private.key: ${private_key}
-          noise_private.key: ${noise_private_key}
 
     serviceMonitor:
       main:

@@ -33,9 +33,15 @@ spec:
           - name: ADGUARD_URL
             value: http://adguard-home-origin:3000
           - name: ADGUARD_USER
-            value: ${adguard_home_username}
+            valueFrom:
+              secretKeyRef:
+                name: external-dns-env
+                key: ADGUARD_USER
           - name: ADGUARD_PASSWORD
-            value: ${adguard_home_password}
+            valueFrom:
+              secretKeyRef:
+                name: external-dns-env
+                key: ADGUARD_PASSWORD
           - name: SERVER_HOST
             value: 0.0.0.0
         livenessProbe:
@@ -56,6 +62,9 @@ spec:
     env:
       - name: EXTERNAL_DNS_WEBHOOK_PROVIDER_URL
         value: http://localhost:8888
+
+    deploymentAnnotations:
+      secret.reloader.stakater.com/reload: external-dns-env
 
     podLabels:
       policy.gabe565.com/egress-adguard-api: "true"

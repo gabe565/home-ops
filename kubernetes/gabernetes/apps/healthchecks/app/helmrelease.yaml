@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       healthchecks:
+        annotations:
+          secret.reloader.stakater.com/reload: healthchecks-env
         strategy: RollingUpdate
         containers:
           app:
@@ -27,6 +29,9 @@ spec:
               repository: healthchecks/healthchecks
               tag: v5.1@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: healthchecks-env
             env:
               TZ: America/Chicago
               SITE_NAME: Cook Healthchecks
@@ -35,14 +40,8 @@ spec:
               RP_ID: ${app_url}
               SITE_LOGO_URL: /static/img/logo.svg
               DEBUG: "False"
-              SECRET_KEY: ${secret_key}
-              EMAIL_HOST: ${smtp_hostname}
-              EMAIL_HOST_USER: ${smtp_username}
-              EMAIL_HOST_PASSWORD: ${smtp_password}
               EMAIL_PORT: "587"
               EMAIL_USE_TLS: "True"
-              DEFAULT_FROM_EMAIL: ${smtp_username}
-              TELEGRAM_TOKEN: ${telegram_token}
               TELEGRAM_BOT_NAME: Healthchecks
               REMOTE_USER_HEADER: HTTP_X_USER_EMAIL
               INTEGRATIONS_ALLOW_PRIVATE_IPS: "True"
@@ -62,8 +61,6 @@ spec:
               S3_ENDPOINT: ${s3_endpoint}
               S3_REGION: us-central-1
               S3_BUCKET: healthchecks
-              S3_ACCESS_KEY: ${s3_access_key}
-              S3_SECRET_KEY: ${s3_secret_key}
             probes:
               startup:
                 enabled: true
@@ -192,4 +189,8 @@ spec:
         endpoints:
           - port: http
             scheme: http
-            path: ${service_monitor_path}
+            path: /projects/${project_id}/metrics/
+            authorization:
+              credentials:
+                name: healthchecks-metrics
+                key: token

@@ -21,7 +21,7 @@ spec:
     controllers:
       vaultwarden:
         annotations:
-          secret.reloader.stakater.com/reload: oidc
+          secret.reloader.stakater.com/reload: oidc,vaultwarden-env
         labels:
           volume-handoff.clevyr.com/enabled: "true"
         strategy: RollingUpdate
@@ -30,19 +30,19 @@ spec:
             image:
               repository: ghcr.io/dani-garcia/vaultwarden
               tag: 1.38.0-alpine@sha256:2a74f1a9c84a5c51a516e506628b0ceadc4b86d59612857a724f4a0f91aa9707
+            envFrom:
+              - secretRef:
+                  name: vaultwarden-env
             env:
               TZ: America/Chicago
               DOMAIN: https://${app_url}
               ROCKET_PORT: "8080"
-              ADMIN_TOKEN: ${admin_token}
               DATABASE_URL:
                 secretKeyRef:
                   name: postgresql-app
                   key: uri
               LOGIN_RATELIMIT_MAX_BURST: "2"
               PUSH_ENABLED: "true"
-              PUSH_INSTALLATION_ID: ${push_installation_id}
-              PUSH_INSTALLATION_KEY: ${push_installation_key}
               ORG_ATTACHMENT_LIMIT: "1000000" # 1GB
               USER_ATTACHMENT_LIMIT: "1000000" # 1GB
               USER_SEND_LIMIT: "1000000" # 1GB

@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       bookstack:
+        annotations:
+          secret.reloader.stakater.com/reload: bookstack-env
         strategy: RollingUpdate
         containers:
           bookstack:
@@ -27,22 +29,22 @@ spec:
               repository: ghcr.io/linuxserver/bookstack
               tag: version-v26.12.1@sha256:cf3c407ddca8e1bdfac13d0ef46e9c8cc1ae9972ac4b417a153fc5c7e90b3b78
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: bookstack-env
             env:
               TZ: America/Chicago
               APP_URL: https://${app_url}
-              APP_KEY: ${app_key}
 
               DB_HOST: mariadb
               DB_DATABASE: bookstack
               DB_USERNAME: bookstack
               DB_PASSWORD:
                 secretKeyRef:
-                  name: mariadb
+                  name: mariadb-auth
                   key: mariadb-password
 
               STORAGE_TYPE: s3
-              STORAGE_S3_KEY: ${s3_access_key}
-              STORAGE_S3_SECRET: ${s3_secret_key}
               STORAGE_S3_BUCKET: bookstack
               STORAGE_S3_REGION: us-central-1
               STORAGE_S3_ENDPOINT: https://${s3_url}

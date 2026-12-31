@@ -20,16 +20,20 @@ spec:
   values:
     controllers:
       paperless-ngx:
+        annotations:
+          secret.reloader.stakater.com/reload: paperless-ngx-env
         containers:
           app:
             image:
               repository: ghcr.io/paperless-ngx/paperless-ngx
               tag: 3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: paperless-ngx-env
             env:
               PAPERLESS_URL: https://${app_url}
               PAPERLESS_TIME_ZONE: America/Chicago
-              PAPERLESS_SECRET_KEY: ${secret_key}
               PAPERLESS_ENABLE_HTTP_REMOTE_USER: "true"
               PAPERLESS_HTTP_REMOTE_USER_HEADER_NAME: HTTP_X_USER_NAME
               PAPERLESS_LOGOUT_REDIRECT_URL: /oauth2/logout
@@ -46,7 +50,7 @@ spec:
 
               REDIS_PASSWORD:
                 secretKeyRef:
-                  name: valkey
+                  name: valkey-auth
                   key: valkey-password
               PAPERLESS_REDIS:
                 value: redis://:$(REDIS_PASSWORD)@valkey

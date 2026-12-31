@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       vikunja:
+        annotations:
+          secret.reloader.stakater.com/reload: vikunja-jwt,vikunja-openid,valkey-auth
         containers:
           app:
             image:
@@ -27,6 +29,9 @@ spec:
               tag: 2.8.0@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3
               pullPolicy: IfNotPresent
             command: [./vikunja]
+            envFrom:
+              - secretRef:
+                  name: vikunja-jwt
             env:
               VIKUNJA_SERVICE_PUBLICURL: https://${app_url}/
               VIKUNJA_DEFAULTSETTINGS_TIMEZONE: America/Chicago
@@ -45,13 +50,10 @@ spec:
               VIKUNJA_REDIS_HOST: valkey:6379
               VIKUNJA_REDIS_PASSWORD:
                 secretKeyRef:
-                  name: valkey
+                  name: valkey-auth
                   key: valkey-password
 
               VIKUNJA_AUTH_LOCAL: "false"
-            envFrom:
-              - secretRef:
-                  name: vikunja-env
             securityContext:
               readOnlyRootFilesystem: true
             resources:
@@ -93,7 +95,7 @@ spec:
           - path: /app/vikunja/files
       config:
         type: secret
-        name: vikunja-config
+        name: vikunja-openid
         globalMounts:
           - path: /etc/vikunja/config.yaml
             subPath: config.yaml
@@ -105,24 +107,3 @@ spec:
             name: public
         hostnames:
           - ${app_url}
-
-    secrets:
-      env:
-        stringData:
-          VIKUNJA_SERVICE_JWTSECRET: ${jwt_secret}
-      config:
-        stringData:
-          # language=yaml
-          config.yaml: |
-            auth:
-              openid:
-                enabled: true
-                redirecturl: https://${app_url}/auth/openid/
-                providers:
-                  pocketid:
-                    name: Pocket ID
-                    authurl: https://${oauth_host}
-                    logouturl: https://${oauth_host}/api/oidc/end-session
-                    clientid: ${oauth_client_id}
-                    clientsecret: ${oauth_client_secret}
-                    emailfallback: true

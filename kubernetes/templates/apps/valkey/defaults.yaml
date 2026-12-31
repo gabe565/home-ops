@@ -55,7 +55,7 @@ data:
       data:
       secret:
         type: secret
-        identifier: valkey
+        name: valkey-auth
       config:
         type: configMap
         identifier: config

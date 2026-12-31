@@ -58,7 +58,7 @@ data:
           - path: /var/lib/mysql
       secret:
         type: secret
-        identifier: mariadb
+        name: mariadb-auth
       tmp:
         type: emptyDir
         globalMounts:

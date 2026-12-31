@@ -83,6 +83,8 @@ spec:
                 - path: /opt/adguardhome/work
                   subPath: work
       sync:
+        annotations:
+          secret.reloader.stakater.com/reload: adguardhome-sync-env
         containers:
           app:
             image:
@@ -90,15 +92,14 @@ spec:
               tag: alpine-v0.10.4@sha256:85768a5ff346a055cccd195d49fd82ca6924c76fb5f41eea5f304c878597f286
               pullPolicy: IfNotPresent
             args: [run]
+            envFrom:
+              - secretRef:
+                  name: adguardhome-sync-env
             env:
               ORIGIN_URL: http://adguard-home-origin:3000
               ORIGIN_WEB_URL: https://${app_url}
-              ORIGIN_USERNAME: ${sync_username}
-              ORIGIN_PASSWORD: ${sync_password}
               REPLICA_URL: http://adguard-home-replica:3000
               REPLICA_WEB_URL: https://replica.${app_url}
-              REPLICA_USERNAME: ${sync_username}
-              REPLICA_PASSWORD: ${sync_password}
               REPLICA_AUTO_SETUP: "true"
               CRON: "*/10 * * * *"
             securityContext:

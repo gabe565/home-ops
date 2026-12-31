@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       nightscout:
+        annotations:
+          secret.reloader.stakater.com/reload: nightscout-env
         strategy: RollingUpdate
         containers:
           app:
@@ -27,6 +29,9 @@ spec:
               repository: ghcr.io/gabe565/nightscout
               tag: 15.0.9-websocket@sha256:01cd6f2d73507181b611df20780851797b7cc57bc5b9798565cce9fa32832cb1
               pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: nightscout-env
             env:
               HOSTNAME: "::"
               PORT: "1337"
@@ -34,12 +39,11 @@ spec:
               TZ: America/Chicago
               TIME_FORMAT: "24"
               INSECURE_USE_HTTP: "true"
-              API_SECRET: ${api_secret}
               AUTH_DEFAULT_ROLES: denied
 
               DB_PASSWORD:
                 secretKeyRef:
-                  name: mongodb
+                  name: mongodb-auth
                   key: mongodb-passwords
               MONGODB_URI:
                 value: mongodb://nightscout:$(DB_PASSWORD)@mongodb/nightscout
