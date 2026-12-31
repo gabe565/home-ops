@@ -1,4 +1,21 @@
 apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: egress-gatus
+spec:
+  endpointSelector:
+    matchLabels:
+      policy.gabe565.com/egress-gatus: "true"
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - port: "8080"
+---
+apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: gatus
@@ -7,6 +24,13 @@ spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: gatus
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            policy.gabe565.com/egress-gatus: "true"
+          matchExpressions:
+            - key: io.kubernetes.pod.namespace
+              operator: Exists
   egress:
     - toCIDR:
         - 192.168.1.221/32
