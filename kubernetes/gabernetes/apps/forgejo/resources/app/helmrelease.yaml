@@ -52,10 +52,10 @@ spec:
 
     # language=sh
     initPreScript: |
-      base_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.0.2/theme-github-base.tar.gz
-      base_sha256=5f64f3652013a9939419fa7908ccb4526fa17bc822e2a88c527ea67b89887896
-      templates_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.0.2/theme-github-templates.tar.gz
-      templates_sha256=fbaf00b650f9428420189ecdd891ee1adc11003d6a9c64c5df417c500eddcee6
+      base_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.1.0/theme-github-base.tar.gz
+      base_sha256=a4c1e97823edd3b06432ba16dc88f2ca07bc309863a857d2d6a66f6bc262338b
+      templates_url=https://github.com/whereareiam/forgejo-github-theme/releases/download/2.1.0/theme-github-templates.tar.gz
+      templates_sha256=51e1b193ad96935fc562419c4715f7e39011878dfe72fb43b9daf3b26f78bf0e
       theme_id="$base_sha256 $templates_sha256"
       if [ "$(cat /data/gitea/templates/.theme-id 2>/dev/null)" != "$theme_id" ]; then
         echo "Downloading GitHub theme from $base_url and $templates_url"
