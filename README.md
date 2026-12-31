@@ -177,6 +177,12 @@ This Git repository contains the following directories under [Kubernetes](./kube
     <td><a href="kubernetes/gabernetes/apps/forgejo/resources/postgres/cluster.yaml">postgresql</a>, <a href="kubernetes/gabernetes/apps/forgejo/resources/restic/helmrelease.yaml">restic</a></td>
   </tr>
   <tr>
+    <td>gatus</td>
+    <td><code>HelmRelease</code></td>
+    <td><a href="kubernetes/gabernetes/apps/gatus/resources/helmrelease.yaml">gatus</a></td>
+    <td></td>
+  </tr>
+  <tr>
     <td>generic-device-plugin</td>
     <td><code>HelmRelease</code></td>
     <td><a href="kubernetes/gabernetes/apps/generic-device-plugin/app/helmrelease.yaml">generic-device-plugin</a></td>

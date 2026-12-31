@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: gatus
+  namespace: gatus
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: gatus
+  egress:
+    - toCIDR:
+        - 192.168.1.221/32
+        - 192.168.1.222/32
+      toPorts:
+        - ports:
+            - port: "53"

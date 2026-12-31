@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/app-template-5.5.2/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gatus
+  namespace: gatus
+spec:
+  chart:
+    spec:
+      chart: app-template
+      version: 5.5.2
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        namespace: flux-system
+        name: bjw-s
+  interval: 1h
+  driftDetection:
+    mode: enabled
+  values:
+    defaultPodOptions:
+      affinity:
+        podAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: gatus
+      labels:
+        policy.gabe565.com/egress-adguard-dns: "true"
+        policy.gabe565.com/egress-envoy-public: "true"
+        policy.gabe565.com/egress-world: "true"
+        policy.gabe565.com/ingress-envoy-public: "true"
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+
+    controllers:
+      gatus:
+        annotations:
+          secret.reloader.stakater.com/reload: gatus-env
+        labels:
+          volume-handoff.clevyr.com/enabled: "true"
+        strategy: RollingUpdate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/twin/gatus
+              tag: v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
+              pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+            env:
+              TZ: America/Chicago
+              GATUS_CONFIG_PATH: /config
+            envFrom:
+              - secretRef:
+                  name: gatus-env
+            probes:
+              liveness: &probe
+                enabled: true
+                type: HTTP
+                path: /health
+              readiness: *probe
+              startup:
+                <<: *probe
+                spec:
+                  failureThreshold: 30
+                  periodSeconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: [ALL]}
+
+    service:
+      gatus:
+        controller: gatus
+        ports:
+          http:
+            port: 8080
+
+    persistence:
+      config:
+        type: configMap
+        name: gatus-config
+        globalMounts:
+          - path: /config
+            readOnly: true
+      data:
+        storageClass: longhorn-ssd
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        retain: true
+        globalMounts:
+          - path: /data
+
+    route:
+      gatus:
+        parentRefs:
+          - namespace: envoy-gateway-system
+            name: public
+        hostnames:
+          - ${app_url}
+        rules:
+          - name: private
+            backendRefs: &backendRefs
+              - identifier: gatus
+          - name: public
+            matches:
+              - path: {type: Exact, value: /health}
+            backendRefs: *backendRefs
+
+    rawResources:
+      auth:
+        suffix: auth
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: SecurityPolicy
+          spec:
+            mergeType: StrategicMerge
+            targetRefs:
+              - group: gateway.networking.k8s.io
+                kind: HTTPRoute
+                name: "{{ .Release.Name }}"
+                sectionName: private
+            oidc:
+              cookieConfig:
+                sameSite: Lax
+              provider:
+                issuer: https://${oidc_host}
+                authorizationEndpoint: https://${oidc_host}/authorize
+                tokenEndpoint: https://${oidc_host}/api/oidc/token
+              clientIDRef:
+                name: oidc
+              clientSecret:
+                name: oidc
+              scopes: [openid, offline_access]
