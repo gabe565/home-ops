@@ -38,6 +38,9 @@ spec:
             value: ${adguard_home_password}
           - name: SERVER_HOST
             value: 0.0.0.0
+        livenessProbe:
+          httpGet:
+            path: /livez
         securityContext:
           readOnlyRootFilesystem: true
         resources:
