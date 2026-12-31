@@ -49,6 +49,7 @@ spec:
               Logging__LogLevel__Microsoft.Extensions.Hosting: Warning
               ReleaseCheck__Enabled: "false"
               NOCTURNE_INSTALL_TYPE: helm
+              Telemetry__PageCounts__Enabled: "false"
               Oidc__Providers__0__Name: Pocket ID
               Oidc__Providers__0__IssuerUrl: https://${oidc_host}
               Oidc__Providers__0__Icon: https://${oidc_host}/api/application-assets/logo?light=false
@@ -119,6 +120,7 @@ spec:
               BASE_DOMAIN: ${app_url}
               NOCTURNE_API_URL: http://nocturne-api:8080
               PROTOCOL_HEADER: x-forwarded-proto
+              PUBLIC_PAGE_COUNTS_ENABLED: "false"
               WEB_PASSWORD:
                 secretKeyRef:
                   name: postgres-web
