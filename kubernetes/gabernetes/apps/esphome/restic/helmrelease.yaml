@@ -42,7 +42,7 @@ spec:
           restic: &container
             image:
               repository: ghcr.io/gabe565/restic
-              tag: 0.20.0@sha256:82289d6f879832bd32a22ed4b62f06472b9372615b5168a7c29646235efb3cd8
+              tag: 0.20.0@sha256:c59204745db1fd6b022f03d3f2082d887a84031440d4276f808359ae7ccb6156
             workingDir: /esphome-config
             envFrom:
               - secretRef:
