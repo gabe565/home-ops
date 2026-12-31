@@ -171,7 +171,7 @@ spec:
             memory: 5Gi
         containers:
           - name: vpn
-            image: ghcr.io/tailscale/tailscale:v1.106.4
+            image: ghcr.io/tailscale/tailscale:v1.106.6
             envFrom:
               - secretRef:
                   name: prometheus-vpn
