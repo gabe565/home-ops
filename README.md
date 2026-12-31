@@ -543,12 +543,6 @@ This Git repository contains the following directories under [Kubernetes](./kube
     <td><a href="kubernetes/gabernetes/apps/tronbyt/resources/app/helmrelease.yaml">tronbyt</a></td>
   </tr>
   <tr>
-    <td>uptime-kuma</td>
-    <td><code>HelmRelease</code></td>
-    <td><a href="kubernetes/gabernetes/apps/uptime-kuma/app/helmrelease.yaml">uptime-kuma</a></td>
-    <td><a href="kubernetes/gabernetes/apps/uptime-kuma/app/mariadb/helmrelease.yaml">mariadb</a>, <a href="kubernetes/gabernetes/apps/uptime-kuma/restic/helmrelease.yaml">restic</a></td>
-  </tr>
-  <tr>
     <td>vaultwarden</td>
     <td><code>HelmRelease</code></td>
     <td><a href="kubernetes/gabernetes/apps/vaultwarden/app/helmrelease.yaml">vaultwarden</a></td>
