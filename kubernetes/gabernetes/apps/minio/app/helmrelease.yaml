@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: docker.io/pgsty/silo
-              tag: RELEASE.2026-12-26T00-00-00Z@sha256:4689ceceda2aa0fd266c3c25036442a5c3af47abff78598a29c6df567c0942b8
+              tag: RELEASE.2027-01-01T00-00-00Z@sha256:8e9482e9d4f6164cfeff8c6a7d4cc220445ffd22c33befdd5f9f7688d356b0dd
               pullPolicy: IfNotPresent
             resources:
               requests:
